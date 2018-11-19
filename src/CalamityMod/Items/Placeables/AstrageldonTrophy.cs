@@ -6,7 +6,7 @@ namespace CalamityMod.Items.Placeables
 	{
 		public override void SetStaticDefaults()
 		{
-			DisplayName.SetDefault("Astrageldon Trophy");
+			DisplayName.SetDefault("Astrum Aureus Trophy");
 		}
 		
 		public override void SetDefaults()
