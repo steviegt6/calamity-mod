@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -10,19 +12,21 @@ namespace CalamityMod.Projectiles.Boss
 		public override void SetStaticDefaults()
 		{
 			DisplayName.SetDefault("Death Fire");
+			Main.projFrames[projectile.type] = 6;
+			ProjectileID.Sets.TrailCacheLength[projectile.type] = 3;
+			ProjectileID.Sets.TrailingMode[projectile.type] = 0;
 		}
 
 		public override void SetDefaults()
 		{
-			projectile.width = 16;
-			projectile.height = 16;
+			projectile.width = 30;
+			projectile.height = 30;
 			projectile.hostile = true;
 			projectile.ignoreWater = true;
 			projectile.tileCollide = false;
 			projectile.alpha = 255;
 			projectile.penetrate = -1;
 			projectile.timeLeft = 480;
-			projectile.scale = 1.25f;
 			cooldownSlot = 1;
 		}
 
@@ -34,10 +38,26 @@ namespace CalamityMod.Projectiles.Boss
 				Main.PlaySound(SoundID.Item20, projectile.position);
 			}
 
-			int dust = Dust.NewDust(new Vector2(projectile.position.X + projectile.velocity.X, projectile.position.Y + projectile.velocity.Y), projectile.width, projectile.height, 173, projectile.velocity.X, projectile.velocity.Y, 100, default, 3f);
+			projectile.frameCounter++;
+			if (projectile.frameCounter > 4)
+			{
+				projectile.frame++;
+				projectile.frameCounter = 0;
+			}
+			if (projectile.frame > 5)
+			{
+				projectile.frame = 0;
+			}
+
+			if (projectile.alpha > 0)
+				projectile.alpha -= 25;
+			if (projectile.alpha < 0)
+				projectile.alpha = 0;
+
+			int dust = Dust.NewDust(new Vector2(projectile.position.X + projectile.velocity.X, projectile.position.Y + projectile.velocity.Y), projectile.width, projectile.height, 173, projectile.velocity.X, projectile.velocity.Y, 100, default, 1.2f);
 			Main.dust[dust].noGravity = true;
 
-			projectile.rotation += 0.3f * (float)projectile.direction;
+			projectile.rotation = (float)Math.Atan2((double)projectile.velocity.Y, (double)projectile.velocity.X) + 1.57f;
 
 			if (projectile.ai[1] == 1f)
 			{
@@ -64,6 +84,12 @@ namespace CalamityMod.Projectiles.Boss
 			}
 		}
 
+		public override bool PreDraw(SpriteBatch spriteBatch, Color lightColor)
+		{
+			CalamityGlobalProjectile.DrawCenteredAndAfterimage(projectile, lightColor, ProjectileID.Sets.TrailingMode[projectile.type], 1);
+			return false;
+		}
+
 		public override void OnHitPlayer(Player target, int damage, bool crit)
 		{
 			target.AddBuff(mod.BuffType("GodSlayerInferno"), 300);
@@ -73,19 +99,30 @@ namespace CalamityMod.Projectiles.Boss
 
 		public override void Kill(int timeLeft)
 		{
-			Main.PlaySound(SoundID.Item10, projectile.position);
-			int num3;
-			for (int num584 = 0; num584 < 20; num584 = num3 + 1)
+			Main.PlaySound(2, (int)projectile.position.X, (int)projectile.position.Y, 74);
+			projectile.position = projectile.Center;
+			projectile.width = (projectile.height = 64);
+			projectile.position.X = projectile.position.X - (float)(projectile.width / 2);
+			projectile.position.Y = projectile.position.Y - (float)(projectile.height / 2);
+			for (int num621 = 0; num621 < 5; num621++)
 			{
-				int num585 = Dust.NewDust(new Vector2(projectile.position.X, projectile.position.Y), projectile.width, projectile.height, 173, -projectile.velocity.X * 0.2f, -projectile.velocity.Y * 0.2f, 100, default, 2.5f);
-				Main.dust[num585].noGravity = true;
-				Dust dust = Main.dust[num585];
-				dust.velocity *= 2f;
-				num585 = Dust.NewDust(new Vector2(projectile.position.X, projectile.position.Y), projectile.width, projectile.height, 173, -projectile.velocity.X * 0.2f, -projectile.velocity.Y * 0.2f, 100, default, 1.2f);
-				dust = Main.dust[num585];
-				dust.velocity *= 2f;
-				num3 = num584;
+				int num622 = Dust.NewDust(new Vector2(projectile.position.X, projectile.position.Y), projectile.width, projectile.height, 173, 0f, 0f, 100, default, 2f);
+				Main.dust[num622].velocity *= 3f;
+				if (Main.rand.NextBool(2))
+				{
+					Main.dust[num622].scale = 0.5f;
+					Main.dust[num622].fadeIn = 1f + (float)Main.rand.Next(10) * 0.1f;
+				}
 			}
+			for (int num623 = 0; num623 < 10; num623++)
+			{
+				int num624 = Dust.NewDust(new Vector2(projectile.position.X, projectile.position.Y), projectile.width, projectile.height, 173, 0f, 0f, 100, default, 3f);
+				Main.dust[num624].noGravity = true;
+				Main.dust[num624].velocity *= 5f;
+				num624 = Dust.NewDust(new Vector2(projectile.position.X, projectile.position.Y), projectile.width, projectile.height, 173, 0f, 0f, 100, default, 2f);
+				Main.dust[num624].velocity *= 2f;
+			}
+			projectile.Damage();
 		}
 	}
 }
