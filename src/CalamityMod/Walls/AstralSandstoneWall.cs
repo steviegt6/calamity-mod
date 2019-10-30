@@ -16,7 +16,6 @@ namespace CalamityMod.Walls
         {
             // TODO -- Change this dust to be one more befitting Astral Sandstone.
             dustType = DustID.Shadowflame;
-            drop = ModContent.ItemType<Items.Placeables.Walls.AstralSandstoneWall>();
 
             WallID.Sets.Conversion.Sandstone[Type] = true;
 

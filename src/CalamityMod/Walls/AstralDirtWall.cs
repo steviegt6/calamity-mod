@@ -16,7 +16,6 @@ namespace CalamityMod.Walls
         {
             // TODO -- Change this dust to be one more befitting Astral Dirt.
             dustType = DustID.Shadowflame;
-            drop = ModContent.ItemType<Items.Placeables.Walls.AstralDirtWall>();
             AddMapEntry(new Color(26, 22, 32));
         }
 

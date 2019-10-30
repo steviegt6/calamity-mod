@@ -16,8 +16,6 @@ namespace CalamityMod.Walls
         {
             // TODO -- Change this dust to be one more befitting Astral Ice.
             dustType = DustID.Shadowflame;
-            drop = ModContent.ItemType<Items.Placeables.Walls.AstralIceWall>();
-
             AddMapEntry(new Color(83, 76, 92));
         }
 
