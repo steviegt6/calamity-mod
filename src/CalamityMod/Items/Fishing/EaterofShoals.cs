@@ -45,7 +45,7 @@ namespace CalamityMod.Items.Fishing
             {
                 float SpeedX = speedX + (float)Main.rand.Next(-75, 76) * 0.05f;
                 float SpeedY = speedY + (float)Main.rand.Next(-75, 76) * 0.05f;
-                int linecolor = Projectile.NewProjectile(position.X, position.Y, SpeedX, SpeedY, ModContent.ProjectileType<EaterofShoalsBobber>(), 0, 0f, player.whoAmI, 0.0f, 0.0f);
+                int linecolor = Projectile.NewProjectile(position.X, position.Y, SpeedX, SpeedY, type, 0, 0f, player.whoAmI, 0.0f, 0.0f);
 				if (Main.rand.NextBool(2)) //randomizing line color
 				{
 					Main.projectile[linecolor].Calamity().stealthStrike = true; //probably should use a different variable
