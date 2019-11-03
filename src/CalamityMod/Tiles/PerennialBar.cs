@@ -23,7 +23,7 @@ namespace CalamityMod.Tiles
             dustType = 44;
             drop = ModContent.ItemType<DraedonBar>();
 
-            AddMapEntry(new Color(200, 250, 100));
+            AddMapEntry(new Color(157, 255, 0)); //chart reuse
         }
 
         public override bool CreateDust(int i, int j, ref int type)
