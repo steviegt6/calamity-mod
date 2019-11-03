@@ -13,7 +13,7 @@ namespace CalamityMod.Items.Fishing
         public override void SetStaticDefaults()
         {
             DisplayName.SetDefault("Eater of Shoals");
-            Tooltip.SetDefault("Fires ten lines at once. Line never snaps.\n" +
+            Tooltip.SetDefault("Fires ten lines at once. Line never snaps and can fish from lava.\n" +
 				"The devourer enjoyed eating fish as much as eating gods.");
         }
 
@@ -32,6 +32,7 @@ namespace CalamityMod.Items.Fishing
             item.value = Item.buyPrice(1, 80, 0, 0);
             item.rare = 10;
             item.Calamity().postMoonLordRarity = 14;
+			ItemID.Sets.CanFishInLava[item.type] = true;
         }
 
 		public override void HoldItem(Player player)
@@ -48,7 +49,7 @@ namespace CalamityMod.Items.Fishing
                 int linecolor = Projectile.NewProjectile(position.X, position.Y, SpeedX, SpeedY, type, 0, 0f, player.whoAmI, 0.0f, 0.0f);
 				if (Main.rand.NextBool(2)) //randomizing line color
 				{
-					Main.projectile[linecolor].Calamity().stealthStrike = true; //probably should use a different variable
+					Main.projectile[linecolor].localAI[0] = 1;
 				}
             }
             return false;
