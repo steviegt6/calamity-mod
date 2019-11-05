@@ -153,7 +153,7 @@ namespace CalamityMod.Projectiles.Typeless
                         }
                         rotation2 = (float)Math.Atan2((double)projPosY, (double)projPosX) - 1.57f;
 
-						if (projectile.localAI[1] == 1) //pink line
+						if (projectile.Calamity().lineColor == true) //pink line
 						{
 							red = 252;
 							green = 109;
