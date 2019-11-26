@@ -5,11 +5,8 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Microsoft.Xna.Framework;
 
-
 namespace CalamityMod.Items.Weapons.Rogue
 {
-    //TODO -- Add a proper tooltip and balance the weapon, set Stealth Strike to true and what not 
-    //(aka add a shoot method cuz it doesnt have it [holy shit this is so bad and outdated])
     public class ProfanedPartisan : RogueWeapon
     {
         public override void SetStaticDefaults()
