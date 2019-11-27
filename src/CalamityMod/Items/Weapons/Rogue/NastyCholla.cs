@@ -13,6 +13,8 @@ namespace CalamityMod.Items.Weapons.Rogue
         {
             DisplayName.SetDefault("Nasty Cholla");
             Tooltip.SetDefault(@"Throws a spiky ball that sticks to everything
+Explodes into cactus spikes after roughly 3 seconds
+Can hurt town NPCs
 Stealth strikes throw five at once");
         }
 
@@ -24,7 +26,7 @@ Stealth strikes throw five at once");
             item.noUseGraphic = true;
 			item.maxStack = 999;
 			item.consumable = true;
-            item.useAnimation = 18;
+            item.useAnimation = 20;
             item.useStyle = 1;
             item.useTime = 20;
             item.knockBack = 3f;
