@@ -62,17 +62,19 @@ namespace CalamityMod.Projectiles.Melee
             }
 
             //Targeting
-
-            NPC target = projectile.Center.ClosestNPCAt(checkingDistance);
-            projectile.tileCollide = target != null; //Go through walls if we're hunting an NPC
-            if (target != null)
+            if (projectile.scale <= 1f)
             {
-                float velocityMagnitude = projectile.velocity.Length();
-                Vector2 distanceNorm = projectile.DirectionTo(target.Center) * velocityMagnitude * (projectile.Distance(target.Center) < 220f ? 1.3f : 1f);
-                float inverseTurnSpeed = (projectile.Distance(target.Center) < 240f ? 4f : 13f);
-                projectile.velocity = (projectile.velocity * inverseTurnSpeed + distanceNorm) / (inverseTurnSpeed + 0.4f);
-                projectile.velocity.Normalize();
-                projectile.velocity *= velocityMagnitude;
+                NPC target = projectile.Center.ClosestNPCAt(checkingDistance);
+                projectile.tileCollide = target != null; //Go through walls if we're hunting an NPC
+                if (target != null)
+                {
+                    float velocityMagnitude = projectile.velocity.Length();
+                    Vector2 distanceNorm = projectile.DirectionTo(target.Center) * velocityMagnitude * (projectile.Distance(target.Center) < 220f ? 1.3f : 1f);
+                    float inverseTurnSpeed = (projectile.Distance(target.Center) < 240f ? 4f : 13f);
+                    projectile.velocity = (projectile.velocity * inverseTurnSpeed + distanceNorm) / (inverseTurnSpeed + 0.4f);
+                    projectile.velocity.Normalize();
+                    projectile.velocity *= velocityMagnitude;
+                }
             }
 
             //Rotation
@@ -93,12 +95,12 @@ namespace CalamityMod.Projectiles.Melee
             projectile.ai[0] += 1f;
             if (projectile.ai[0] % 20 == 0f)
             {
-                for (int l = 0; l < 24; l++)
+                for (int l = 0; l < 14; l++)
                 {
                     Vector2 spawnPositionAdditive = Vector2.UnitX * (float)-(float)projectile.width / 2f;
-                    spawnPositionAdditive += -Vector2.UnitY.RotatedBy((double)((float)l * MathHelper.TwoPi / 24f), default) * new Vector2(8f, 16f) * projectile.scale;
+                    spawnPositionAdditive += -Vector2.UnitY.RotatedBy((double)((float)l * MathHelper.TwoPi / 14f), default) * new Vector2(8f, 16f) * projectile.scale;
                     spawnPositionAdditive = spawnPositionAdditive.RotatedBy((double)(projectile.rotation), default);
-                    int dustIndex = Dust.NewDust(projectile.Center, 0, 0, 218, 0f, 0f, 0, default, 1.5f);
+                    int dustIndex = Dust.NewDust(projectile.Center, 0, 0, 218, 0f, 0f, 0, new Color(188, 126, 154), 1.5f);
                     Main.dust[dustIndex].noGravity = true;
                     Main.dust[dustIndex].position = projectile.Center + spawnPositionAdditive;
                     Main.dust[dustIndex].velocity = projectile.velocity * 0.1f;
@@ -160,6 +162,8 @@ namespace CalamityMod.Projectiles.Melee
             projectile.position.Y = projectile.position.Y - (float)(projectile.height / 2);
             projectile.maxPenetrate = -1;
             projectile.penetrate = -1;
+			if (projectile.scale == 1.75f && CalamityWorld.downedYharon)
+				projectile.damage /= 2;
             projectile.Damage();
             Main.PlaySound((int)SoundType.NPCKilled, (int)projectile.Center.X, (int)projectile.Center.Y, 52, 0.4f);
             for (int i = 0; i < 3; i++)
