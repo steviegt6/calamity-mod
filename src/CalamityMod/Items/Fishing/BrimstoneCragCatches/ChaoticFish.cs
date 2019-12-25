@@ -8,7 +8,7 @@ namespace CalamityMod.Items.Fishing.BrimstoneCragCatches
     {
         public override void SetStaticDefaults()
         {
-            DisplayName.SetDefault("Chaotic Fish"); //Future potion ingredient
+            DisplayName.SetDefault("Chaotic Fish");
             Tooltip.SetDefault("The horns lay a curse on those who touch it\n" +
 			"Right click to extract essence");
         }
