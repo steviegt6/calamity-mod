@@ -149,6 +149,7 @@ namespace CalamityMod.Projectiles.Summon
 				if (!npcFound)
 					xDist -= (float) (40 * projectile.minionPos * player.direction);
 				float yDist = player.position.Y + (float) (player.height / 2) - vector2.Y;
+				yDist -= 60f;
 				float playerDist2 = (float) Math.Sqrt(xDist * xDist + yDist * yDist);
 				float num11 = 12f;
 				float num12 = playerDist2;
