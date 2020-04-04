@@ -15,7 +15,7 @@ namespace CalamityMod.Projectiles.Ranged
         public override void SetDefaults()
         {
             projectile.width = 14;
-            projectile.height = 32;
+            projectile.height = 14;
             projectile.friendly = true;
             projectile.ranged = true;
             projectile.arrow = true;
