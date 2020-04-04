@@ -61,7 +61,7 @@ namespace CalamityMod.Projectiles.Rogue
             if (openClam)
             {
                 onEnemy = true;
-				CalamityUtils.ModifyHitNPCSticky(projectile, 6, false);
+				CalamityUtils.ModifyHitNPCSticky(projectile, 2, false);
             }
         }
 
