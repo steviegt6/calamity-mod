@@ -55,7 +55,7 @@ namespace CalamityMod.Projectiles.Pets
             {
                 Lighting.AddLight(projectile.Center, 0.1f, 0.3f, 0.5f);
 			}
-			CalamityGlobalProjectile.FloatingPetAI(projectile, true);
+			CalamityGlobalProjectile.FloatingPetAI(projectile, false, 0.05f, true);
             projectile.frameCounter++;
             if (projectile.frameCounter > 6)
             {
