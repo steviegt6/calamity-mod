@@ -25,7 +25,8 @@ namespace CalamityMod.Items.Dyes
         public override void AddRecipes()
         {
             ModRecipe recipe = new ModRecipe(mod);
-            recipe.AddIngredient(ItemID.BottledWater);
+            recipe.AddIngredient(ItemID.VoidDye);
+            recipe.AddIngredient(ItemID.ShadowDye);
             recipe.AddIngredient(ModContent.ItemType<DarkPlasma>());
             recipe.AddTile(TileID.DyeVat);
             recipe.SetResult(this);
