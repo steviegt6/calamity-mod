@@ -1,7 +1,6 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+using System.Linq;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 using CalamityMod.Items.Placeables.Furniture.Fountains;
 
@@ -20,17 +19,13 @@ namespace CalamityMod.Tiles.Furniture.Fountains
 
         public override void NearbyEffects(int i, int j, bool closer)
         {
-            Tile tile = Main.tile[i, j];
-            Player player = Main.LocalPlayer;
-            if (player is null)
-                return;
-            if (player.active)
-			{
-				if (tile.frameX < 54)
-				{
-					player.Calamity().fountain = 1;
-				}
-			}
+            if (Main.tile[i, j].frameX < 36)
+            {
+                if (CalamityGlobalTile.WaterStyles.Any((style) => style.Name == "SunkenSeaWater"))
+                {
+                    Main.fountainColor = CalamityGlobalTile.WaterStyles.FirstOrDefault((style) => style.Name == "SunkenSeaWater").Type;
+                }
+            }
         }
 
         public override bool HasSmartInteract()
