@@ -12,8 +12,8 @@ namespace CalamityMod.Projectiles.Magic
 
         public override void SetDefaults()
         {
-            projectile.width = 8;
-            projectile.height = 8;
+            projectile.width = 4;
+            projectile.height = 4;
             projectile.friendly = true;
             projectile.magic = true;
             projectile.penetrate = 20;
