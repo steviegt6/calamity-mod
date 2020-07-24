@@ -1,4 +1,3 @@
-using CalamityMod.Items.Fishing.SulphurCatches;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
