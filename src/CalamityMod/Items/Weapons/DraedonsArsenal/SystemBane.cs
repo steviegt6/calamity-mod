@@ -32,7 +32,8 @@ namespace CalamityMod.Items.Weapons.DraedonsArsenal
             item.useStyle = ItemUseStyleID.SwingThrow;
             item.knockBack = 4f;
             item.value = CalamityGlobalItem.Rarity8BuyPrice;
-            item.rare = ItemRarityID.Yellow;
+            item.rare = ItemRarityID.Red;
+            item.Calamity().customRarity = CalamityRarity.DraedonRust;
             item.UseSound = SoundID.Item1;
             item.maxStack = 5;
 
@@ -41,6 +42,7 @@ namespace CalamityMod.Items.Weapons.DraedonsArsenal
         }
 
         public override bool CanUseItem(Player player) => player.ownedProjectileCounts[item.shoot] < item.stack;
+
         public override bool Shoot(Player player, ref Vector2 position, ref float speedX, ref float speedY, ref int type, ref int damage, ref float knockBack)
         {
             Projectile.NewProjectileDirect(position, new Vector2(speedX, speedY), type, damage, knockBack, player.whoAmI, 0f, 0f).Calamity().stealthStrike = player.Calamity().StealthStrikeAvailable();
