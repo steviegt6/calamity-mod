@@ -1,7 +1,7 @@
 using Terraria.ModLoader;
 using Terraria.ID;
-using CalamityMod.Projectiles.Summon;
 using TerrariaAudio = Terraria.Audio;
+using CalamityMod.Projectiles.Summon;
 using CalamityMod.Items.Materials;
 
 namespace CalamityMod.Items.Weapons.Summon
@@ -16,7 +16,7 @@ namespace CalamityMod.Items.Weapons.Summon
 
         public override void SetDefaults()
         {
-            item.damage = 34;
+            item.damage = 41;
             item.mana = 10;
             item.width = item.height = 48;
             item.useTime = item.useAnimation = 30;
