@@ -1,5 +1,7 @@
 using CalamityMod.Events;
 using CalamityMod.Items.Potions;
+using CalamityMod.NPCs.ExoMechs.Apollo;
+using CalamityMod.NPCs.ExoMechs.Artemis;
 using CalamityMod.NPCs.ExoMechs.Thanatos;
 using CalamityMod.Projectiles.Boss;
 using CalamityMod.World;
@@ -181,8 +183,7 @@ namespace CalamityMod.NPCs.ExoMechs.Ares
 			// Check if the other exo mechs are alive
 			int otherExoMechsAlive = 0;
 			bool exoWormAlive = false;
-			bool exoSpazAlive = false;
-			bool exoRetAlive = false;
+			bool exoTwinsAlive = false;
 			if (CalamityGlobalNPC.draedonExoMechWorm != -1)
 			{
 				if (Main.npc[CalamityGlobalNPC.draedonExoMechWorm].active)
@@ -191,46 +192,34 @@ namespace CalamityMod.NPCs.ExoMechs.Ares
 					exoWormAlive = true;
 				}
 			}
+
+			// There is no point in checking for the other twin because they have linked HP
 			if (CalamityGlobalNPC.draedonExoMechTwinGreen != -1)
 			{
 				if (Main.npc[CalamityGlobalNPC.draedonExoMechTwinGreen].active)
 				{
 					otherExoMechsAlive++;
-					exoSpazAlive = true;
-				}
-			}
-			if (CalamityGlobalNPC.draedonExoMechTwinRed != -1)
-			{
-				if (Main.npc[CalamityGlobalNPC.draedonExoMechTwinRed].active)
-				{
-					otherExoMechsAlive++;
-					exoRetAlive = true;
+					exoTwinsAlive = true;
 				}
 			}
 
 			// These are 5 by default to avoid triggering passive phases after the other mechs are dead
 			float exoWormLifeRatio = defaultLifeRatio;
-			float exoSpazLifeRatio = defaultLifeRatio;
-			float exoRetLifeRatio = defaultLifeRatio;
+			float exoTwinsLifeRatio = defaultLifeRatio;
 			if (exoWormAlive)
 				exoWormLifeRatio = Main.npc[CalamityGlobalNPC.draedonExoMechWorm].life / (float)Main.npc[CalamityGlobalNPC.draedonExoMechWorm].lifeMax;
-			if (exoSpazAlive)
-				exoSpazLifeRatio = Main.npc[CalamityGlobalNPC.draedonExoMechTwinGreen].life / (float)Main.npc[CalamityGlobalNPC.draedonExoMechTwinGreen].lifeMax;
-			if (exoRetAlive)
-				exoRetLifeRatio = Main.npc[CalamityGlobalNPC.draedonExoMechTwinRed].life / (float)Main.npc[CalamityGlobalNPC.draedonExoMechTwinRed].lifeMax;
-			float totalOtherExoMechLifeRatio = exoWormLifeRatio + exoSpazLifeRatio + exoRetLifeRatio;
+			if (exoTwinsAlive)
+				exoTwinsLifeRatio = Main.npc[CalamityGlobalNPC.draedonExoMechTwinGreen].life / (float)Main.npc[CalamityGlobalNPC.draedonExoMechTwinGreen].lifeMax;
+			float totalOtherExoMechLifeRatio = exoWormLifeRatio + exoTwinsLifeRatio;
 
 			// Check if any of the other mechs are passive
 			bool exoWormPassive = false;
-			bool exoSpazPassive = false;
-			bool exoRetPassive = false;
+			bool exoTwinsPassive = false;
 			if (exoWormAlive)
 				exoWormPassive = Main.npc[CalamityGlobalNPC.draedonExoMechWorm].Calamity().newAI[1] == (float)ThanatosHead.SecondaryPhase.Passive;
-			/*if (exoSpazAlive)
-				exoSpazPassive = Main.npc[CalamityGlobalNPC.draedonExoMechTwinGreen].Calamity().newAI[1] == (float)Apollo.SecondaryPhase.Passive;
-			if (exoRetAlive)
-				exoRetPassive = Main.npc[CalamityGlobalNPC.draedonExoMechTwinRed].Calamity().newAI[1] == (float)Artemis.SecondaryPhase.Passive;*/
-			bool anyOtherExoMechPassive = exoWormPassive || exoSpazPassive || exoRetPassive;
+			if (exoTwinsAlive)
+				exoTwinsPassive = Main.npc[CalamityGlobalNPC.draedonExoMechTwinGreen].Calamity().newAI[1] == (float)Apollo.Apollo.SecondaryPhase.Passive;
+			bool anyOtherExoMechPassive = exoWormPassive || exoTwinsPassive;
 
 			// Phases
 			bool spawnOtherExoMechs = lifeRatio > 0.4f && otherExoMechsAlive == 0 && lifeRatio < 0.7f;
@@ -238,7 +227,7 @@ namespace CalamityMod.NPCs.ExoMechs.Ares
 			bool lastMechAlive = berserk && otherExoMechsAlive == 0;
 
 			// If Ares doesn't go berserk
-			bool otherMechIsBerserk = exoWormLifeRatio < 0.4f || exoSpazLifeRatio < 0.4f || exoRetLifeRatio < 0.4f;
+			bool otherMechIsBerserk = exoWormLifeRatio < 0.4f || exoTwinsLifeRatio < 0.4f;
 
 			// Get a target
 			if (npc.target < 0 || npc.target == Main.maxPlayers || Main.player[npc.target].dead || !Main.player[npc.target].active)
@@ -305,6 +294,8 @@ namespace CalamityMod.NPCs.ExoMechs.Ares
 
 			// If not berserk
 			// Phase 6 - 4
+
+			// Berserk, final phase of Ares
 			// Phase 7 - 1, 2
 
 			// Adjust opacity
@@ -335,7 +326,7 @@ namespace CalamityMod.NPCs.ExoMechs.Ares
 
 			// Velocity and acceleration values
 			float baseVelocityMult = malice ? 1.3f : death ? 1.2f : revenge ? 1.15f : expertMode ? 1.1f : 1f;
-			float baseVelocity = 18f * baseVelocityMult;
+			float baseVelocity = 14f * baseVelocityMult;
 			float baseAcceleration = 1f;
 			float decelerationVelocityMult = 0.85f;
 			if (berserk)
@@ -343,14 +334,14 @@ namespace CalamityMod.NPCs.ExoMechs.Ares
 				baseVelocity *= 1.5f;
 				baseAcceleration *= 1.5f;
 			}
-			Vector2 desiredVelocity = Vector2.Normalize(destination - npc.Center) * baseVelocity;
+			Vector2 distanceFromDestination = destination - npc.Center;
+			Vector2 desiredVelocity = Vector2.Normalize(distanceFromDestination) * baseVelocity;
 
 			// Distance from target
 			float distanceFromTarget = Vector2.Distance(npc.Center, player.Center);
 
-			// Whether Ares should move to its spot or not
-			float movementDistanceGateValue = 32f;
-			bool moveToLocation = Vector2.Distance(npc.Center, destination) > movementDistanceGateValue;
+			// Distance where Ares stops moving
+			float movementDistanceGateValue = 50f;
 
 			// Gate values
 			float deathrayPhaseGateValue = lastMechAlive ? 630f : 900f;
@@ -374,8 +365,8 @@ namespace CalamityMod.NPCs.ExoMechs.Ares
 							{
 								// Spawn code here
 								NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<ThanatosHead>());
-								// NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<Artemis>());
-								// NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<Apollo>());
+								NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<Artemis.Artemis>());
+								NPC.SpawnOnPlayer(player.whoAmI, ModContent.NPCType<Apollo.Apollo>());
 							}
 						}
 					}
@@ -430,7 +421,7 @@ namespace CalamityMod.NPCs.ExoMechs.Ares
 				case (int)SecondaryPhase.PassiveAndImmune:
 
 					// Enter the fight again if any of the other exo mechs is below 70% and the other mechs aren't berserk
-					if ((exoWormLifeRatio < 0.7f || exoSpazLifeRatio < 0.7f || exoRetLifeRatio < 0.7f) && !otherMechIsBerserk)
+					if ((exoWormLifeRatio < 0.7f || exoTwinsLifeRatio < 0.7f) && !otherMechIsBerserk)
 					{
 						// Tells Ares to return to the battle in passive state and reset everything
 						// Return to normal phases if one or more mechs have been downed
@@ -458,10 +449,22 @@ namespace CalamityMod.NPCs.ExoMechs.Ares
 
 					if (!targetDead)
 					{
-						if (moveToLocation)
-							npc.SimpleFlyMovement(desiredVelocity, baseAcceleration);
-						else
-							npc.velocity *= decelerationVelocityMult;
+						// Inverse lerp returns the percentage of progress between A and B
+						float lerpValue = Utils.InverseLerp(movementDistanceGateValue, 2400f, distanceFromDestination.Length(), true);
+
+						// Min velocity
+						float minVelocity = distanceFromDestination.Length();
+						float minVelocityCap = baseVelocity;
+						if (minVelocity > minVelocityCap)
+							minVelocity = minVelocityCap;
+
+						// Max velocity
+						Vector2 maxVelocity = distanceFromDestination / 24f;
+						float maxVelocityCap = minVelocityCap * 3f;
+						if (maxVelocity.Length() > maxVelocityCap)
+							maxVelocity = distanceFromDestination.SafeNormalize(Vector2.Zero) * maxVelocityCap;
+
+						npc.velocity = Vector2.Lerp(distanceFromDestination.SafeNormalize(Vector2.Zero) * minVelocity, maxVelocity, lerpValue);
 					}
 
 					if (berserk)
@@ -483,7 +486,7 @@ namespace CalamityMod.NPCs.ExoMechs.Ares
 					{
 						if (distanceFromTarget > deathrayDistanceGateValue && calamityGlobalNPC.newAI[3] == 0f)
 						{
-							Vector2 desiredVelocity2 = Vector2.Normalize(destination - npc.Center) * baseVelocity;
+							Vector2 desiredVelocity2 = Vector2.Normalize(distanceFromDestination) * baseVelocity;
 							npc.SimpleFlyMovement(desiredVelocity2, baseAcceleration);
 						}
 						else
