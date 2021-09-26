@@ -19,9 +19,9 @@ namespace CalamityMod.Projectiles.Boss
 		public NPC ThingToAttachTo => Main.npc.IndexInRange((int)projectile.ai[1]) ? Main.npc[(int)projectile.ai[1]] : null;
 
 		public Vector2 OldVelocity;
-        public const float TelegraphTotalTime = 20f;
+        public const float TelegraphTotalTime = 30f;
         public const float TelegraphFadeTime = 15f;
-        public const float TelegraphWidth = 4200f;
+        public const float TelegraphWidth = 2000f;
 
         public override void SetStaticDefaults()
         {
@@ -37,7 +37,7 @@ namespace CalamityMod.Projectiles.Boss
             projectile.tileCollide = false;
             projectile.alpha = 255;
             projectile.penetrate = -1;
-            projectile.timeLeft = 20;
+            projectile.timeLeft = 30;
 		}
 
 		public override void SendExtraAI(BinaryWriter writer)
@@ -69,7 +69,7 @@ namespace CalamityMod.Projectiles.Boss
 			// Set start of telegraph to the npc center.
 			projectile.Center = ThingToAttachTo.Center + Vector2.Normalize(OldVelocity) * 50f;
 
-			// Be sure to save the velocity the projectile started with. It will be set again when the telegraph is over.
+			// Be sure to save the velocity the projectile started with.
 			if (OldVelocity == Vector2.Zero)
             {
                 OldVelocity = projectile.velocity;
@@ -88,15 +88,12 @@ namespace CalamityMod.Projectiles.Boss
 
         public override bool PreDraw(SpriteBatch spriteBatch, Color lightColor)
         {
-            if (TelegraphDelay >= TelegraphTotalTime)
-                return true;
-
             Texture2D laserTelegraph = ModContent.GetTexture("CalamityMod/ExtraTextures/LaserWallTelegraphBeam");
-            float yScale = 10f;
+            float yScale = 25f;
             if (TelegraphDelay < TelegraphFadeTime)
-                yScale = MathHelper.Lerp(0f, 10f, TelegraphDelay / 15f);
+                yScale = MathHelper.Lerp(0f, 25f, TelegraphDelay / 15f);
             if (TelegraphDelay > TelegraphTotalTime - TelegraphFadeTime)
-                yScale = MathHelper.Lerp(10f, 0f, (TelegraphDelay - (TelegraphTotalTime - TelegraphFadeTime)) / 15f);
+                yScale = MathHelper.Lerp(25f, 0f, (TelegraphDelay - (TelegraphTotalTime - TelegraphFadeTime)) / 15f);
 
             Vector2 scaleInner = new Vector2(TelegraphWidth / laserTelegraph.Width, yScale);
             Vector2 origin = laserTelegraph.Size() * new Vector2(0f, 0.5f);
