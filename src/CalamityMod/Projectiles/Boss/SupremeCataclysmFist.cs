@@ -13,7 +13,7 @@ namespace CalamityMod.Projectiles.Boss
 
         public override void SetStaticDefaults()
         {
-            DisplayName.SetDefault("Brimstone Fist");
+            DisplayName.SetDefault("Fist of Fury");
             Main.projFrames[projectile.type] = 4;
         }
 
@@ -25,7 +25,7 @@ namespace CalamityMod.Projectiles.Boss
             projectile.tileCollide = false;
             projectile.penetrate = -1;
             projectile.timeLeft = 1200;
-			projectile.Opacity = 0f;
+            projectile.Opacity = 0f;
             cooldownSlot = 1;
         }
 
@@ -63,12 +63,12 @@ namespace CalamityMod.Projectiles.Boss
             return false;
         }
 
-		public override bool CanHitPlayer(Player target) => projectile.Opacity >= 1f;
+        public override bool CanHitPlayer(Player target) => projectile.Opacity >= 1f;
 
-		public override void OnHitPlayer(Player target, int damage, bool crit)
+        public override void OnHitPlayer(Player target, int damage, bool crit)
         {
-			if (projectile.Opacity != 1f)
-				return;
+            if (projectile.Opacity != 1f)
+                return;
 
             target.AddBuff(ModContent.BuffType<AbyssalFlames>(), 180);
             target.AddBuff(ModContent.BuffType<VulnerabilityHex>(), 120, true);
@@ -76,7 +76,7 @@ namespace CalamityMod.Projectiles.Boss
 
         public override void ModifyHitPlayer(Player target, ref int damage, ref bool crit)	
         {
-			target.Calamity().lastProjectileHit = projectile;
-		}
+            target.Calamity().lastProjectileHit = projectile;
+        }
     }
 }
