@@ -135,7 +135,7 @@ namespace CalamityMod.Projectiles.Melee
 
                         //Bounce off the player if they are in the air
                         if (Owner.velocity.Y != 0)
-                            Owner.velocity += Vector2.Normalize(Owner.Center - proj.Center) * 5;
+                            Owner.velocity += Vector2.Normalize(Owner.Center - proj.Center) * 2;
 
                         Main.PlaySound(SoundID.DD2_WitherBeastCrystalImpact);
                         Main.PlaySound(SoundID.Item67);
@@ -176,8 +176,8 @@ namespace CalamityMod.Projectiles.Melee
             {
                 if (Main.myPlayer == Owner.whoAmI)
                 {
-                    var barBG = GetTexture("CalamityMod/ExtraTextures/GenericBarFront");
-                    var barFG = GetTexture("CalamityMod/ExtraTextures/GenericBarBack");
+                    var barBG = GetTexture("CalamityMod/ExtraTextures/GenericBarBack");
+                    var barFG = GetTexture("CalamityMod/ExtraTextures/GenericBarFront");
 
                     Vector2 drawPos = Owner.Center - Main.screenPosition + new Vector2(0, -36) - barBG.Size() / 2;
                     Rectangle frame = new Rectangle(0, 0, (int)((Timer - ParryTime) / (MaxTime - ParryTime) * barFG.Width), barFG.Height);
