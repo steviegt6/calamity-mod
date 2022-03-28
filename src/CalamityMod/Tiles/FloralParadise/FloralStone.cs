@@ -18,14 +18,14 @@ namespace CalamityMod.Tiles.FloralParadise
 
             CalamityUtils.MergeWithGeneral(Type);
             CalamityUtils.MergeWithOres(Type);
-            CalamityUtils.SetMerge(Type, ModContent.TileType<RichDirt>());
+            CalamityUtils.MergeWithFloralParadise(Type);
 
             dustType = 78;
             // drop = ModContent.ItemType<FloralStoneItem>();
 
             soundType = SoundID.Tink;
 
-            AddMapEntry(new Color(26, 73, 31));
+            AddMapEntry(new Color(33, 56, 27));
         }
 
         public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
