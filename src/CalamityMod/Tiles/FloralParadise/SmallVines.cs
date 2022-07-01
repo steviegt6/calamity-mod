@@ -14,6 +14,7 @@ namespace CalamityMod.Tiles.FloralParadise
             Main.tileBlockLight[Type] = true;
             Main.tileLavaDeath[Type] = true;
             Main.tileNoFail[Type] = true;
+            Main.tileFrameImportant[Type] = true;
             ModTranslation name = CreateMapEntryName();
             name.SetDefault("Vines");
             AddMapEntry(new Color(100, 151, 31), name);
@@ -31,19 +32,21 @@ namespace CalamityMod.Tiles.FloralParadise
             if (WorldGen.genRand.NextBool(2) && Main.player[(int)Player.FindClosest(new Vector2((float)(i * 16), (float)(j * 16)), 16, 16)].cordage)
                 Item.NewItem(new EntitySource_TileBreak(i, j), new Vector2(i * 16 + 8f, j * 16 + 8f), ItemID.VineRope);
 
-            if (Main.tile[i, j + 1] != null)
+            if (Main.tile[i, j + 1].HasTile && Main.tile[i, j + 1].TileType == Type)
             {
-                if (Main.tile[i, j + 1].HasTile)
+                WorldGen.KillTile(i, j + 1, false, false, false);
+                if (!Main.tile[i, j + 1].HasTile && Main.netMode != NetmodeID.SinglePlayer)
                 {
-                    if (Main.tile[i, j + 1].TileType == ModContent.TileType<SmallVines>())
-                    {
-                        WorldGen.KillTile(i, j + 1, false, false, false);
-                        if (!Main.tile[i, j + 1].HasTile && Main.netMode != NetmodeID.SinglePlayer)
-                        {
-                            NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, (float)i, (float)j + 1, 0f, 0, 0, 0);
-                        }
-                    }
+                    NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, (float)i, (float)j + 1, 0f, 0, 0, 0);
                 }
+            }
+
+            if (Main.tile[i, j - 1].HasTile && Main.tile[i, j - 1].TileType == Type)
+            {
+                Main.tile[i, j - 1].TileFrameX = (short)(WorldGen.genRand.Next(3) * 18);
+                Main.tile[i, j - 1].TileFrameY = 54;
+                if (Main.netMode != NetmodeID.SinglePlayer)
+                    NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, (float)i, (float)j + 1, 0f, 0, 0, 0);
             }
         }
 
@@ -51,40 +54,39 @@ namespace CalamityMod.Tiles.FloralParadise
         {
             if (Main.tile[i, j + 1] != null)
             {
-                if (!Main.tile[i, j + 1].HasTile && Main.tile[i, j + 1].TileType != (ushort)ModContent.TileType<SmallVines>())
+                if (!Main.tile[i, j + 1].HasTile && Main.tile[i, j + 1].TileType != Type)
                 {
                     if (Main.tile[i, j + 1].LiquidAmount >= 128 && Main.tile[i, j + 1].LiquidType == LiquidID.Water)
                     {
-                        bool flag13 = false;
-                        for (int num52 = j; num52 > j - 10; j--)
+                        bool canGrow = false;
+                        for (int y = j; y > j - 10; j--)
                         {
-                            if (Main.tile[i, num52].BottomSlope)
+                            if (Main.tile[i, y].BottomSlope)
                             {
-                                flag13 = false;
+                                canGrow = false;
                                 break;
                             }
-                            if (Main.tile[i, num52].HasTile && !Main.tile[i, num52].BottomSlope)
+                            if (Main.tile[i, y].HasTile && !Main.tile[i, y].BottomSlope)
                             {
-                                flag13 = true;
+                                canGrow = true;
                                 break;
                             }
                         }
-                        if (flag13)
+                        if (canGrow)
                         {
-                            int num53 = i;
-                            int num54 = j + 1;
-                            Main.tile[num53, num54].TileType = (ushort)ModContent.TileType<SmallVines>();
-                            Main.tile[num53, num54].TileFrameX = (short)(WorldGen.genRand.Next(8) * 18);
-                            Main.tile[num53, num54].TileFrameY = (short)(4 * 18);
-                            Main.tile[num53, num54 - 1].TileFrameX = (short)(WorldGen.genRand.Next(12) * 18);
-                            Main.tile[num53, num54 - 1].TileFrameY = (short)(WorldGen.genRand.Next(4) * 18);
-                            Main.tile[num53, num54].Get<TileWallWireStateData>().HasTile = true;
-                            WorldGen.SquareTileFrame(num53, num54, true);
-                            WorldGen.SquareTileFrame(num53, num54 - 1, true);
+                            int below = j + 1;
+                            Main.tile[i, below].TileType = Type;
+                            Main.tile[i, below].TileFrameX = (short)(WorldGen.genRand.Next(3) * 18);
+                            Main.tile[i, below].TileFrameY = 54;
+                            Main.tile[i, below - 1].TileFrameX = (short)(WorldGen.genRand.Next(3) * 18);
+                            Main.tile[i, below - 1].TileFrameY = (short)(WorldGen.genRand.Next(3) * 18);
+                            Main.tile[i, below].Get<TileWallWireStateData>().HasTile = true;
+                            WorldGen.SquareTileFrame(i, below, true);
+                            WorldGen.SquareTileFrame(i, below - 1, true);
                             if (Main.netMode == NetmodeID.Server)
                             {
-                                NetMessage.SendTileSquare(-1, num53, num54, 3, TileChangeType.None);
-                                NetMessage.SendTileSquare(-1, num53, num54 - 1, 3, TileChangeType.None);
+                                NetMessage.SendTileSquare(-1, i, below, 3, TileChangeType.None);
+                                NetMessage.SendTileSquare(-1, i, below - 1, 3, TileChangeType.None);
                             }
                         }
                     }
