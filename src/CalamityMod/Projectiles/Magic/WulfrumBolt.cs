@@ -60,9 +60,6 @@ namespace CalamityMod.Projectiles.Magic
             Projectile.DamageType = DamageClass.Magic;
             Projectile.timeLeft = 140;
             Projectile.extraUpdates = 2;
-
-
-            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 20;
         }
 
         public NPC FindTarget()
