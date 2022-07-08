@@ -8,6 +8,8 @@ namespace CalamityMod.Tiles.FloralParadise
 {
     public class SmallFloralPlants : ModTile
     {
+        public const int Variants = 8;
+
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;
@@ -15,6 +17,7 @@ namespace CalamityMod.Tiles.FloralParadise
             Main.tileObsidianKill[Type] = true;
 
             TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
+            TileObjectData.newTile.RandomStyleRange = Variants;
             TileObjectData.addTile(Type);
 
             HitSound = SoundID.Grass;
