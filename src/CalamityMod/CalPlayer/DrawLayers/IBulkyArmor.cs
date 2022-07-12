@@ -14,9 +14,8 @@ public interface IBulkyArmor
     string BulkTexture { get; }
 
     /// <summary>
-    /// The slot for the body equip texture.
-    /// Defaults to -1, which will have it search itself for the appropriate body slot using the name of the item.
-    /// If your item has different body slot types depending on other factors, you can specify it here.
+    /// The name of the equip slot for the item. If left empty, the equip slot that is looked for will use the name of the item.
+    /// Useful if you have multiple body textures you need to add bulk to.
     /// </summary>
-    int BodySlot(Player drawPlayer) => -1;
+    string EquipSlotName(Player drawPlayer) => "";
 }
