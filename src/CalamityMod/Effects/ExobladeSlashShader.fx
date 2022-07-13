@@ -54,14 +54,10 @@ float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
 {
     float4 color = input.Color;
     float2 coords = input.TextureCoordinates;
-    float timeDirection = -1;
     if (flipped)
-    {
-        timeDirection = 1;
         coords.y = 1 - coords.y;
-    }
     
-    float2 noiseCoords = coords * float2(0.5, 3) - float2(uTime * timeDirection * 0.45, 0);
+    float2 noiseCoords = coords * float2(0.5, 3) - float2(uTime * 0.45, 0);
     noiseCoords.x = sin(noiseCoords.x * 5.4) * 0.5 + 0.5;
     float noise = tex2D(uImage1, noiseCoords).r;
     float noise2 = pow(tex2D(uImage1, noiseCoords * 2.2).r, 1.6);
@@ -76,7 +72,7 @@ float4 PixelShaderFunction(VertexShaderOutput input) : COLOR0
     color = lerp(color, float4(uSecondaryColor, 1), darkColorWeight);
 
     // Create a fire streak.
-    float fireColorWeight = InverseLerp(0.3, 0, coords.y) * pow(1 - coords.x, 0.5);
+    float fireColorWeight = InverseLerp(0.3, 0, coords.y) * pow(1 - coords.x, 1.56);
     color = lerp(color, float4(fireColor, 1), fireColorWeight);
     
     float4 noiseColor = color * opacity * (noise3 * 2.4 + 2.4);
