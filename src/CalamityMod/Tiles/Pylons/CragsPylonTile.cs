@@ -8,9 +8,7 @@ using ReLogic.Content;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
-using Terraria.GameContent.ObjectInteractions;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.Map;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Default;
@@ -82,6 +80,17 @@ namespace CalamityMod.Tiles.Pylons
             // based off of tile count, when this hook is called, you can simply check the tile threshold.
 
             return BiomeTileCounterSystem.BrimstoneCragTiles >= 100;
+        }
+
+        public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
+        {
+            Tile tile = Main.tile[i, j];
+            if (tile.TileFrameX < 66)
+            {
+                r = 1f;
+                g = 0.3f;
+                b = 0f;
+            }
         }
 
         public override void SpecialDraw(int i, int j, SpriteBatch spriteBatch)
