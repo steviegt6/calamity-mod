@@ -8,12 +8,12 @@ namespace CalamityMod.Items.Placeables.FurnitureSacrilegious
     {
         public override void SetStaticDefaults()
         {
+            DisplayName.SetDefault("Occult Platform");
             SacrificeTotal = 200;
         }
 
         public override void SetDefaults()
         {
-            Item.SetNameOverride("Sacrilegious Platform");
             Item.width = 8;
             Item.height = 10;
             Item.maxStack = 999;

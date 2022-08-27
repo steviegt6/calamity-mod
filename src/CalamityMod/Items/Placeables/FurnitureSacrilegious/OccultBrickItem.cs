@@ -10,6 +10,7 @@ namespace CalamityMod.Items.Placeables.FurnitureSacrilegious
     {
         public override void SetStaticDefaults()
         {
+            DisplayName.SetDefault("Occult Brick");
             SacrificeTotal = 1;
         }
 
