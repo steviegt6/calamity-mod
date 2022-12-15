@@ -8,7 +8,7 @@ namespace CalamityModMusic.Items.Placeables
         public override void SetStaticDefaults()
         {
             SacrificeTotal = 1;
-            DisplayName.SetDefault("Music Box (Sulphurous Sea)");
+            DisplayName.SetDefault("Music Box (Sulphurous Sea Day)");
         }
 
         public override void SetDefaults()
