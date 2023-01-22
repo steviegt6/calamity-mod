@@ -29,7 +29,7 @@ namespace CalamityMod.TileEntities
         // Targeting variables
         public override float MaxRange => 300f;
         protected override float MaxTargetAngleDeviance => MathHelper.ToRadians(12f);
-        protected override float MaxDeltaAnglePerFrame => MathHelper.ToRadians(3f);
+        protected override float MaxDeltaAnglePerFrame => MathHelper.ToRadians(5f);
         protected override float CloseAimThreshold => MathHelper.ToRadians(12f);
         protected override float CloseAimLerpFactor => 0.08f;
 
