@@ -19,7 +19,7 @@ namespace CalamityMod.TileEntities
         public override int ProjectileDamage => 14;
         public override float ProjectileKnockback => 6.5f;
         public override float ShootSpeed => 6.5f;
-        public override int FiringStartupDelay => 10;
+        public override int FiringStartupDelay => 20;
         public override int FiringUseTime => 25;
 
         // Projectile spawn location variables
@@ -30,7 +30,7 @@ namespace CalamityMod.TileEntities
         public override float MaxRange => 300f;
         protected override float MaxTargetAngleDeviance => MathHelper.ToRadians(12f);
         protected override float MaxDeltaAnglePerFrame => MathHelper.ToRadians(5f);
-        protected override float CloseAimThreshold => MathHelper.ToRadians(12f);
+        protected override float CloseAimThreshold => MathHelper.ToRadians(8f);
         protected override float CloseAimLerpFactor => 0.08f;
 
         // Variables specific to this turret subclass
