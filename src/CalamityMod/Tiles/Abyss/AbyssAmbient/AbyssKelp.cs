@@ -6,7 +6,6 @@ using System;
 using Terraria.ID;
 using Terraria.DataStructures;
 using Terraria.GameContent.Metadata;
-using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
@@ -29,7 +28,7 @@ namespace CalamityMod.Tiles.Abyss.AbyssAmbient
 			TileMaterials.SetForTileId(Type, TileMaterials._materialsByName["Plant"]);
             TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2);
             TileObjectData.addTile(Type);
-            AddMapEntry(new Color(76, 72, 35));
+            AddMapEntry(new Color(92, 93, 42));
             DustType = DustID.Grass;
             HitSound = SoundID.Grass;
 
@@ -38,14 +37,14 @@ namespace CalamityMod.Tiles.Abyss.AbyssAmbient
 
         public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY)
         {
-            offsetY = -12;
+            offsetY = -16;
             height = 32;
         }
 
         public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
         {
             Tile tile = Framing.GetTileSafely(i, j);
-            if (tile.TileFrameX >= 72)
+            if (tile.TileFrameX >= 146)
             {
                 float brightness = 0.7f;
                 float declareThisHereToPreventRunningTheSameCalculationMultipleTimes = Main.GameUpdateCount * 0.01f;
