@@ -39,15 +39,17 @@ namespace CalamityMod.Items.Placeables.Furniture
 
         public override void HoldItem(Player player)
         {
+            bool killTorch = Collision.DrownCollision(player.position, player.width, player.height, player.gravDir) || Item.wet;
             Vector2 position = player.RotatedRelativePoint(new Vector2(player.itemLocation.X + 12f * player.direction + player.velocity.X, player.itemLocation.Y - 14f + player.velocity.Y), true);
                 
-            if (!Item.wet)
+            if (!killTorch)
                 Lighting.AddLight(position, 0.9f, 1.2f, 0.3f);
         }
 
         public override void PostUpdate()
         {
-            Lighting.AddLight((int)((Item.position.X + Item.width / 2) / 16f), (int)((Item.position.Y + Item.height / 2) / 16f), 0.5f, 0.75f, 1.2f);
+            if (!Item.wet)
+                Lighting.AddLight((int)((Item.position.X + Item.width / 2) / 16f), (int)((Item.position.Y + Item.height / 2) / 16f), 0.5f, 0.75f, 1.2f);
         }
 
 		// This function doesn't even work....

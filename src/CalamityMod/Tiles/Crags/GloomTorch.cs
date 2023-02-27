@@ -13,17 +13,15 @@ namespace CalamityMod.Tiles.Crags
     {
         public override void SetStaticDefaults()
         {
-            this.SetUpTorch(false, false);
+            this.SetUpTorch();
             ModTranslation name = CreateMapEntryName();
             name.SetDefault("Torch");
             AddMapEntry(new Color(253, 221, 3), name);
             TileID.Sets.DisableSmartCursor[Type] = true;
             TileID.Sets.Torch[Type] = true;
-            Main.tileWaterDeath[Type] = true;
             TileID.Sets.FramesOnKillWall[Type] = true;
             ItemDrop = ModContent.ItemType<Items.Placeables.Furniture.GloomTorch>();
             AdjTiles = new int[] { TileID.Torches };
-            
         }
 
         public override bool CreateDust(int i, int j, ref int type)
@@ -48,6 +46,7 @@ namespace CalamityMod.Tiles.Crags
         public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
         {
             Tile tile = Main.tile[i, j];
+
             if (tile.TileFrameX < 66)
             {
                 r = 0.5f;
