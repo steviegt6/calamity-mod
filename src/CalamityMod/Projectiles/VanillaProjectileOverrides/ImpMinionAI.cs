@@ -1,5 +1,6 @@
 using Terraria;
 using Terraria.ID;
+using Microsoft.Xna.Framework;
 
 namespace CalamityMod.Projectiles.VanillaProjectileOverrides
 {
@@ -56,6 +57,10 @@ namespace CalamityMod.Projectiles.VanillaProjectileOverrides
 
             projectile.MinionAntiClump(.5f);
 
+            // Just so the minion doesn't stay weirdly still.
+            if (projectile.velocity == Vector2.Zero)
+                projectile.velocity += new Vector2(Main.rand.NextFloat(-5f, 5f), Main.rand.NextFloat(-5f, 5f));
+
             // Flavor fire dust effect.
             int dustEffect = Dust.NewDust(projectile.position, projectile.width, projectile.height, 6, Main.rand.NextBool(2) ? 1f : -1f, Main.rand.NextBool(2) ? 1f : -1f);
             Main.dust[dustEffect].noGravity = true;
@@ -68,13 +73,13 @@ namespace CalamityMod.Projectiles.VanillaProjectileOverrides
         public static void CheckMinionExistence(Player owner, Projectile projectile)
         {
             owner.AddBuff(BuffID.ImpMinion, 1);
-            if (projectile.type == ProjectileID.FlyingImp)
-            {
-                if (owner.dead)
-                    owner.impMinion = false;
-                if (owner.impMinion)
-                    projectile.timeLeft = 2;
-            }
+            if (projectile.type != ProjectileID.FlyingImp)
+                return;
+            
+            if (owner.dead)
+                owner.impMinion = false;
+            if (owner.impMinion)
+                projectile.timeLeft = 2;
         }
 
         public static void DoAnimation(Projectile projectile)
