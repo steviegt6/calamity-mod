@@ -9,6 +9,7 @@ namespace CalamityMod.Projectiles.Magic
 {
     public class InfernadoFriendly : ModProjectile, ILocalizedModType
     {
+
         public new string LocalizationCategory => "Projectiles.Magic";
         bool intersectingSomething = false;
         public override void SetStaticDefaults()
