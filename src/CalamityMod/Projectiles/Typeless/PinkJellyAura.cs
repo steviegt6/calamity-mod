@@ -23,6 +23,7 @@ namespace CalamityMod.Projectiles.Typless
         public int PulseOnce = 1;
         public int PulseOnce2 = 1;
         public int PulseOnce3 = 1;
+        public static readonly SoundStyle Spawnsound = new("CalamityMod/Sounds/Custom/OrbHeal1") { Volume = 0.5f };
 
         public override void SetDefaults()
         {
@@ -59,7 +60,7 @@ namespace CalamityMod.Projectiles.Typless
                 {
                     Particle pulse = new StaticPulseRing(Projectile.Center, Vector2.Zero, Color.HotPink, new Vector2(1f, 1f), 0f, 0f, 2f, 10);
                     GeneralParticleHandler.SpawnParticle(pulse);
-                    SoundEngine.PlaySound(SoundID.NPCDeath28 with { Volume = 0.8f }, Projectile.Center);
+                    SoundEngine.PlaySound(Spawnsound with { Pitch = -0.05f }, Projectile.Center);
                     PulseOnce = 0;
                 }
 
@@ -77,7 +78,7 @@ namespace CalamityMod.Projectiles.Typless
                     PulseOnce2 = 0;
                 }
 
-                for (int i = 0; i < 2; i++)
+                for (int i = 0; i < 1; i++)
                 {
                     Dust dust = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2CircularEdge(155f, 155f), 242);
                     dust.scale = Main.rand.NextFloat(2.2f, 3.3f);
