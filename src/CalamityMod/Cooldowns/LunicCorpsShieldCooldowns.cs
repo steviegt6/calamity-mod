@@ -88,14 +88,7 @@ namespace CalamityMod.Cooldowns
         public override Color OutlineColor => new Color(133, 204, 237);
         public override Color CooldownStartColor => Color.Lerp(ringColorLerpStart, ringColorLerpEnd, instance.Completion);
         public override Color CooldownEndColor => Color.Lerp(ringColorLerpStart, ringColorLerpEnd, instance.Completion);
-
-        // Lunic Corps shields gain their first point of durability when this cooldown completes.
-        public override void OnCompleted()
-        {
-            CalamityPlayer modPlayer = instance.player.Calamity();
-            if (modPlayer.lunicCorpsSet)
-                modPlayer.LunicCorpsShieldDurability = 1;
-        }
-        public override SoundStyle? EndSound => null;
+        public override SoundStyle? EndSound => LunicCorpsHelmet.ActivationSound;
+        public override void Tick() => instance.player.Calamity().playedLunicCorpsShieldSound = false;
     }
 }
