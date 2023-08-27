@@ -1,6 +1,6 @@
 ﻿using CalamityMod.CalPlayer;
 using CalamityMod.Items.Materials;
-using CalamityMod.Items.Placeables;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -12,37 +12,47 @@ namespace CalamityMod.Items.Accessories
         public new string LocalizationCategory => "Items.Accessories";
         public override void SetDefaults()
         {
-            Item.defense = 6;
             Item.width = 20;
             Item.height = 20;
-            Item.value = CalamityGlobalItem.Rarity5BuyPrice;
-            Item.rare = ItemRarityID.Pink;
+            Item.value = CalamityGlobalItem.Rarity9BuyPrice;
+            Item.rare = ItemRarityID.Cyan;
             Item.accessory = true;
         }
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             CalamityPlayer modPlayer = player.Calamity();
+            player.statLifeMax2 += 70;
+
+            // Grant life regen based on missing health
+            if (!(modPlayer.rOoze || modPlayer.purity))
+            {
+                float missingLifeRatio = (player.statLifeMax2 - player.statLife) / player.statLifeMax2;
+                float lifeRegenToGive = MathHelper.Lerp(4f, 12f, missingLifeRatio);
+                player.lifeRegen += (int)lifeRegenToGive;
+            }
+
+            // bool left in for abyss light purposes
             modPlayer.aAmpoule = true;
-            modPlayer.rOoze = true;
+
+            // Inherits all effects of Honey Dew and Living Dew
+            modPlayer.alwaysHoneyRegen = true;
+            modPlayer.honeyTurboRegen = true;
+            modPlayer.honeyDewHalveDebuffs = true;
+            modPlayer.livingDewHalveDebuffs = true;
+
+            // Add light if the other accessories aren't equipped and visibility is turned on
+            if (!(modPlayer.rOoze || modPlayer.purity) && !hideVisual)
+                Lighting.AddLight(player.Center, new Vector3(1.2f, 1.7f, 2.7f));
         }
 
         public override void AddRecipes()
         {
             CreateRecipe().
-                AddIngredient<CorruptFlask>().
+                AddIngredient<LivingDew>().
                 AddIngredient<RadiantOoze>().
-                AddIngredient<CryonicBar>(5).
-                AddIngredient<SeaPrism>(10).
-                AddTile(TileID.MythrilAnvil).
-                Register();
-
-            CreateRecipe().
-                AddIngredient<CrimsonFlask>().
-                AddIngredient<RadiantOoze>().
-                AddIngredient<CryonicBar>(5).
-                AddIngredient<SeaPrism>(10).
-                AddTile(TileID.MythrilAnvil).
+                AddIngredient<LifeAlloy>(3).
+                AddTile(TileID.LunarCraftingStation).
                 Register();
         }
     }
