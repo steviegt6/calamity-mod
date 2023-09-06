@@ -13,7 +13,7 @@ namespace CalamityMod.Items.Weapons.Rogue
     {
         public static readonly SoundStyle ThrowSound = new("CalamityMod/Sounds/Item/SpearofDestiny") { Volume = 0.3f, PitchVariance = 0.3f };
         public static readonly SoundStyle ThrowSound2 = new("CalamityMod/Sounds/Item/LanceofDestiny") { Volume = 0.4f, PitchVariance = 0.3f };
-        public static readonly SoundStyle ThrowSound3 = new("CalamityMod/Sounds/Item/SpearofDestinyStealth") { Volume = 0.5f, PitchVariance = 0.3f };
+        public static readonly SoundStyle ThrowSound3 = new("CalamityMod/Sounds/Item/LanceofDestinyStrong") { Volume = 0.5f, PitchVariance = 0.3f };
         private bool BigSpear = false;
         public override void SetDefaults()
         {
@@ -21,9 +21,9 @@ namespace CalamityMod.Items.Weapons.Rogue
             Item.damage = 53;
             Item.noMelee = true;
             Item.noUseGraphic = true;
-            Item.useAnimation = 43;
+            Item.useAnimation = 45;
             Item.useStyle = ItemUseStyleID.Swing;
-            Item.useTime = 43;
+            Item.useTime = 45;
             Item.knockBack = 2f;
             Item.UseSound = ThrowSound;
             Item.autoReuse = true;
