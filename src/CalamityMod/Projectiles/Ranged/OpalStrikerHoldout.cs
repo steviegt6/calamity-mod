@@ -54,7 +54,7 @@ namespace CalamityMod.Projectiles.Ranged
             // Fire if the owner stops channeling or otherwise cannot use the weapon.
             if (!OwnerCanShoot)
             {
-                int newdamage =  Projectile.damage * (Extradamage ? 7 : 1);
+                int newdamage =  Projectile.damage * (Extradamage ? 9 : 1);
                 SoundEngine.PlaySound(OpalStriker.Fire, Projectile.position);
                 CurrentChargingFrames = 0;
                 Vector2 shootVelocity = Projectile.velocity.SafeNormalize(Vector2.UnitY) * storedVelocity;
@@ -119,11 +119,6 @@ namespace CalamityMod.Projectiles.Ranged
                 float interpolant = Utils.GetLerpValue(5f, 25f, Projectile.Distance(Main.MouseWorld), true);
                 Vector2 oldVelocity = Projectile.velocity;
                 Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.SafeDirectionTo(Main.MouseWorld), interpolant);
-                if (Projectile.velocity != oldVelocity)
-                {
-                    Projectile.netSpam = 0;
-                    Projectile.netUpdate = true;
-                }
             }
             Player player = Main.player[Projectile.owner];
             Projectile.position = player.RotatedRelativePoint(player.MountedCenter, true) - Projectile.Size / 2f;
@@ -153,8 +148,7 @@ namespace CalamityMod.Projectiles.Ranged
                 OpalCharge.Stop();
             if (SoundEngine.TryGetActiveSound(OpalChargeLoopSlot, out var OpalChargeLoop))
                 OpalChargeLoop.Stop();
-
-            Main.player[Projectile.owner].SetDummyItemTime(18);
+            CurrentChargingFrames = 0;
         }
 
         public override bool? CanDamage() => false;
