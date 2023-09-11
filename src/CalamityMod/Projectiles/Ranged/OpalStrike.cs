@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -7,6 +8,7 @@ namespace CalamityMod.Projectiles.Ranged
 {
     public class OpalStrike : ModProjectile, ILocalizedModType
     {
+        public bool FirstFrameNoDraw = true;
         public new string LocalizationCategory => "Projectiles.Ranged";
         public override void SetStaticDefaults()
         {
