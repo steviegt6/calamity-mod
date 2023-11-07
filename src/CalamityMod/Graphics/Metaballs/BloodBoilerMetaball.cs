@@ -50,7 +50,7 @@ namespace CalamityMod.Graphics.Metaballs
 
         public override MetaballDrawLayer DrawContext => MetaballDrawLayer.AfterProjectiles;
 
-        public override Color EdgeColor => Color.DarkRed * 0.8f;
+        public override Color EdgeColor => Color.DarkRed;
 
         public override void Update()
         {
@@ -85,7 +85,7 @@ namespace CalamityMod.Graphics.Metaballs
         public override void DrawInstances()
         {
             float pureRedIntensity = 0.15f;
-            float opacity = 0.25f;
+            float opacity = 0.5f;
             Texture2D tex = ModContent.Request<Texture2D>("CalamityMod/ExtraTextures/SmallGreyscaleCircle").Value;
 
             foreach (BloodBoilerParticle particle in Particles)
@@ -95,7 +95,7 @@ namespace CalamityMod.Graphics.Metaballs
                 Vector2 scale = Vector2.One * particle.Size / tex.Size();
 
                 float pureRedInterpolant = Utils.GetLerpValue(25f, 60f, particle.Size, true) * pureRedIntensity;
-                Color drawColor = Color.Lerp(EdgeColor, Color.Red, pureRedInterpolant).MultiplyRGBA(new Color(1f, 1f, 1f, opacity));
+                Color drawColor = Color.Lerp(EdgeColor, Color.DarkRed, pureRedInterpolant).MultiplyRGBA(new Color(1f, 1f, 1f, opacity));
 
                 Main.spriteBatch.Draw(tex, drawPosition, null, drawColor, 0f, origin, scale, SpriteEffects.None, 0f);
             }
