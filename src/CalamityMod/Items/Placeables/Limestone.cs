@@ -15,7 +15,6 @@ namespace CalamityMod.Items.Placeables
         {
             Item.width = 12;
             Item.height = 12;
-            Item.rare = ItemRarityID.Blue;
             Item.maxStack = 9999;
             Item.useTurn = true;
             Item.autoReuse = true;
