@@ -30,5 +30,13 @@ namespace CalamityMod.Items.Placeables
         {
             itemGroup = ContentSamples.CreativeHelper.ItemGroup.Wood;
         }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe(4).
+            AddIngredient<Items.Placeables.Walls.DriftwoodWall>(4).
+            AddTile(TileID.WorkBenches).
+            Register();
+        }
     }
 }
