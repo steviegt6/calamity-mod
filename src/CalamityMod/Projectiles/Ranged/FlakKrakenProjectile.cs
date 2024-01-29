@@ -124,6 +124,8 @@ namespace CalamityMod.Projectiles.Ranged
             trailDust.noGravity = true;
             trailDust.noLight = true;
             trailDust.alpha = (int)Utils.Remap(Projectile.timeLeft, 30f, 0f, 127f, 0f);
+
+            Lighting.AddLight(Projectile.Center, Color.White.ToVector3() * (IsShrapnel ? 0.3f : 1f));
         }
 
         public override void OnSpawn(IEntitySource source)
@@ -258,8 +260,7 @@ namespace CalamityMod.Projectiles.Ranged
             Color drawColor = IsShrapnel ? Projectile.GetAlpha(lightColor) : Color.Black;
             Vector2 origin = frame.Size() * 0.5f;
 
-            if (!IsShrapnel)
-                CalamityUtils.DrawAfterimagesCentered(Projectile, ProjectileID.Sets.TrailingMode[Type], lightColor);
+            CalamityUtils.DrawAfterimagesCentered(Projectile, ProjectileID.Sets.TrailingMode[Type], lightColor * 0.3f);
 
             Main.EntitySpriteDraw(texture, drawPosition, frame, drawColor, Projectile.rotation, origin, Projectile.scale, SpriteEffects.None);
 
