@@ -36,7 +36,6 @@ namespace CalamityMod.Tiles.Furniture.Monoliths
             TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop, 2, 0);
             TileObjectData.addTile(Type);
 
-            TileID.Sets.HasOutlines[Type] = true;
             AddMapEntry(new Color(16, 50, 64));
 
             DustType = ModContent.DustType<AstralOrange>();
@@ -73,11 +72,6 @@ namespace CalamityMod.Tiles.Furniture.Monoliths
                     frame = 0;
                 }
             }
-        }
-
-
-        public override void AnimateIndividualTile(int type, int i, int j, ref int frameXOffset, ref int frameYOffset)
-        {
         }
 
         public override void MouseOver(int i, int j)
