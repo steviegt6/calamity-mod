@@ -648,7 +648,7 @@ namespace CalamityMod.NPCs.DesertScourge
             if (hitboxBotRight < minDist)
                 minDist = hitboxBotRight;
 
-            return minDist <= 60f;
+            return minDist <= 60f * NPC.scale;
         }
 
         public override void FindFrame(int frameHeight)
