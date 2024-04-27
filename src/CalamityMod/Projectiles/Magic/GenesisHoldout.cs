@@ -24,7 +24,6 @@ namespace CalamityMod.Projectiles.Magic
         public float FiringTime = 15;
         public float Windup = 60;
         public bool WindingUp = false;
-        public float ProjectileSpeed = 12f;
         public int time = 0;
         public bool fireYBeam = false;
         public int maxFirerateShots = 0;
@@ -93,7 +92,7 @@ namespace CalamityMod.Projectiles.Magic
         }
         private void Shoot(Item item, bool yBeam)
         {
-            Vector2 shootDirection = (Main.MouseWorld - Projectile.Center).SafeNormalize(Vector2.UnitX);
+            Vector2 shootDirection = Projectile.velocity.SafeNormalize(Vector2.Zero);
 
             // Spawns the projectile.
 
@@ -106,7 +105,7 @@ namespace CalamityMod.Projectiles.Magic
                 SoundStyle fire = new("CalamityMod/Sounds/Item/LanceofDestinyStrong");
                 SoundEngine.PlaySound(fire with { Volume = 0.35f, Pitch = 1f, PitchVariance = 0.15f }, Projectile.Center);
 
-                Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), GunTipPosition, firingVelocity3, ModContent.ProjectileType<GenesisBeam>(), Projectile.damage * 7, Projectile.knockBack, Projectile.owner, 0, 0);
+                Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), GunTipPosition, firingVelocity3, ModContent.ProjectileType<GenesisBeam>(), Projectile.damage * 9, Projectile.knockBack, Projectile.owner, 0, 0);
 
                 Particle pulse3 = new GlowSparkParticle(GunTipPosition, shootDirection * 18, false, 6, 0.057f, StaticEffectsColor, new Vector2(1.7f, 0.8f), true);
                 GeneralParticleHandler.SpawnParticle(pulse3);

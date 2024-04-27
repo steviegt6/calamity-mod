@@ -84,10 +84,10 @@ namespace CalamityMod.Projectiles.Magic
                 // If the player's pressing RMB, it'll shoot the grenade.
                 if (Owner.Calamity().mouseRight)
                 {
-                    if ((Owner.CheckMana(Owner.ActiveItem(), heldItem.mana * 5, true, false) && Projectile.ai[2] == 1) || (Projectile.ai[2] == -1 && Owner.statMana > heldItem.mana * 15))
+                    if ((Owner.CheckMana(Owner.ActiveItem(), (int)(heldItem.mana * Owner.manaCost) * 5, true, false)))
                     {
                         Shoot(heldItem, true);
-                        PostFireCooldown = 20 + 65 * Utils.GetLerpValue(10, 40, FiringTime, true);
+                        PostFireCooldown = 35 + 55 * Utils.GetLerpValue(10, 40, FiringTime, true);
                         ShootingTimer = 0;
                         FiringTime = 40;
                     }
