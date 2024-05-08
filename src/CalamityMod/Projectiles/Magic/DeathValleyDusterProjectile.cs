@@ -16,6 +16,7 @@ namespace CalamityMod.Projectiles.Magic
         public new string LocalizationCategory => "Projectiles.Magic";
 
         public ref float time => ref Projectile.ai[0];
+        public int rotDirection = 1;
         public override void SetStaticDefaults()
         {
             Main.projFrames[Projectile.type] = 6;
@@ -40,7 +41,10 @@ namespace CalamityMod.Projectiles.Magic
         public override void AI()
         {
             if (time == 0)
+            {
+                rotDirection = Main.rand.NextBool() ? 1 : -1;
                 Projectile.rotation = Main.rand.NextFloat(-20, 20);
+            }
             Lighting.AddLight(Projectile.Center, Color.Gold.ToVector3());
 
             if (Projectile.ai[2] == 1)
@@ -128,7 +132,7 @@ namespace CalamityMod.Projectiles.Magic
                 }
             }
 
-            Projectile.rotation += Main.rand.NextFloat(0.01f, 0.18f) * (float)Projectile.direction * Projectile.Opacity;
+            Projectile.rotation += Main.rand.NextFloat(0.01f, 0.18f) * (float)Projectile.direction * Projectile.Opacity * rotDirection;
 
 
             if (Projectile.timeLeft <= 45)
@@ -138,6 +142,13 @@ namespace CalamityMod.Projectiles.Magic
             }
 
             time++;
+        }
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (Projectile.numHits > 0)
+                Projectile.damage = (int)(Projectile.damage * 0.95f);
+            if (Projectile.damage < 1)
+                Projectile.damage = 1;
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
