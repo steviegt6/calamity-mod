@@ -1,6 +1,5 @@
 ﻿using System;
 using CalamityMod.CalPlayer;
-using CalamityMod.Items;
 using CalamityMod.Items.Weapons.Melee;
 using CalamityMod.NPCs.PrimordialWyrm;
 using CalamityMod.Particles;
@@ -22,7 +21,7 @@ namespace CalamityMod.Projectiles.Melee
         public override int AssignedItemID => ModContent.ItemType<GrandDad>();
 
         public override LocalizedText DisplayName => CalamityUtils.GetItemName<GrandDad>();
-
+        public override string Texture => "CalamityMod/Items/Weapons/Melee/GrandDad";
         public override float HitboxOutset => 125;
 
         public override Vector2 HitboxSize => new Vector2(170, 170);
@@ -177,10 +176,22 @@ namespace CalamityMod.Projectiles.Melee
                 SoundEngine.PlaySound(fire3 with { Volume = 0.8f }, Projectile.Center);
             }
             if (Projectile.numHits == 0)
+            {
                 Owner.Calamity().GeneralScreenShakePower = 6.5f;
+            }
+
+            int heal = (int)(MathHelper.Clamp(12 - Projectile.numHits * 3, 1, 12));
+            if (Main.player[Main.myPlayer].lifeSteal > 0f)
+            {
+                Owner.lifeSteal -= heal;
+                Owner.statLife += heal;
+                Owner.HealEffect(heal);
+                if (Owner.statLife > Owner.statLifeMax2)
+                    Owner.statLife = Owner.statLifeMax2;
+            }
 
             bool isAPillar = target.type == NPCID.LunarTowerSolar || target.type == NPCID.LunarTowerVortex || target.type == NPCID.LunarTowerNebula || target.type == NPCID.LunarTowerStardust;
-            if (!isAPillar && !target.boss && target.IsAnEnemy(true, true) && !CalamityPlayer.areThereAnyDamnBosses && target.CanBeChasedBy(Projectile, false) || Main.zenithWorld || target.type == ModContent.NPCType<PrimordialWyrmHead>())
+            if (!isAPillar && !target.boss && target.IsAnEnemy(true, true, false) && !CalamityPlayer.areThereAnyDamnBosses && target.CanBeChasedBy(Projectile, false) || Main.zenithWorld || target.type == ModContent.NPCType<PrimordialWyrmHead>())
             {
                 if (target.type == ModContent.NPCType<PrimordialWyrmHead>())
                 {
@@ -198,15 +209,11 @@ namespace CalamityMod.Projectiles.Melee
                 Vector2 launchVel = (Owner.Center - Owner.Calamity().mouseWorld).SafeNormalize(Vector2.UnitY) * (Main.zenithWorld ? -50 : -30) * (rightClicked ? 2 : 1);
                 target.velocity = launchVel * 0.5f;
 
-                // If enemies are sitting on platforms, force them down so they can get dunked on the floor
-                if (launchVel.Y > 0)
-                    target.Center += new Vector2(3, 0);
-
                 // Remove knockback resist, just like it used to
                 target.knockBackResist = 1;
 
                 // Apply tile collison damage (is bonus on GFB and even further is both final bosses are gone)
-                target.FallingNPC().ApplyFallDamage(target, Projectile.damage * (Main.zenithWorld ? (DownedBossSystem.downedCalamitas && DownedBossSystem.downedExoMechs ? 1000 : 25) : 3) * (rightClicked ? 3 : 1), launchVel, 5f, true);
+                target.FallingNPC().ApplyFallDamage(target, Projectile.damage * (Main.zenithWorld ? (DownedBossSystem.downedCalamitas && DownedBossSystem.downedExoMechs ? 1000 : 77) : 3) * (rightClicked ? 3 : 1), launchVel, 5f, true);
             }
             Particle spark = new VoidSparkParticle(target.Center, (Owner.Center - Owner.Calamity().mouseWorld).SafeNormalize(Vector2.UnitY) * -35, false, 13, 0.5f, Color.DodgerBlue);
             GeneralParticleHandler.SpawnParticle(spark);
@@ -227,7 +234,7 @@ namespace CalamityMod.Projectiles.Melee
                 modifiers.SourceDamage *= 0.0025f;
             else
             {
-                float minMult = 0.3f;
+                float minMult = 0.5f;
                 int hitsToMinMult = 7;
                 float damageMult = Utils.Remap(Projectile.numHits, 0, hitsToMinMult, 1, minMult, true);
                 modifiers.SourceDamage *= damageMult;
@@ -239,6 +246,7 @@ namespace CalamityMod.Projectiles.Melee
             if ((useAnim > 0 || DrawUnconditionally) && Owner.ItemAnimationActive)
             {
                 Asset<Texture2D> tex = ModContent.Request<Texture2D>(Texture);
+                Asset<Texture2D> glowTex = ModContent.Request<Texture2D>("CalamityMod/Items/Weapons/Melee/GrandDadGlow");
 
                 float r = FlipAsSword ? MathHelper.ToRadians(90) : 0f;
 
@@ -252,6 +260,7 @@ namespace CalamityMod.Projectiles.Melee
                 }
 
                 Main.EntitySpriteDraw(tex.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Owner.gfxOffY), tex.Frame(1, FrameCount, 0, Frame), lightColor, Projectile.rotation + RotationOffset + r, FlipAsSword ? new Vector2(tex.Width() - SpriteOrigin.X, SpriteOrigin.Y) : SpriteOrigin, Projectile.scale, spriteEffects != SpriteEffects.None ? spriteEffects : (FlipAsSword ? SpriteEffects.FlipHorizontally : SpriteEffects.None));
+                Main.EntitySpriteDraw(glowTex.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Owner.gfxOffY), glowTex.Frame(1, FrameCount, 0, Frame), Color.White, Projectile.rotation + RotationOffset + r, FlipAsSword ? new Vector2(glowTex.Width() - SpriteOrigin.X, SpriteOrigin.Y) : SpriteOrigin, Projectile.scale, spriteEffects != SpriteEffects.None ? spriteEffects : (FlipAsSword ? SpriteEffects.FlipHorizontally : SpriteEffects.None));
 
             }
             return false;
