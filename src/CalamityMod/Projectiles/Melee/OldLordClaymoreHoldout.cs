@@ -25,7 +25,7 @@ namespace CalamityMod.Projectiles.Melee
         public float hitboxMult = 1.3f;
         public override float HitboxOutset => 60;
 
-        public override Vector2 HitboxSize => new Vector2(105, 105) * hitboxMult * Projectile.scale;
+        public override Vector2 HitboxSize => new Vector2(105, 105) * hitboxMult;
         public override float HitboxRotationOffset => MathHelper.ToRadians(-45);
 
         public override Vector2 SpriteOrigin => new(-3, 70);
@@ -49,7 +49,7 @@ namespace CalamityMod.Projectiles.Melee
         {
             CanHit = false;
             Projectile.knockBack = 0;
-            Projectile.scale = 1;
+            Projectile.scale = 1.15f; // Needs to be slightly bigger for viablility
             Projectile.ai[1] = -1;
             base.OnSpawn(source);
             // 14NOV2024: Ozzatron: clamped mouse position unnecessary, only used for direction
@@ -147,17 +147,7 @@ namespace CalamityMod.Projectiles.Melee
                         playSwingSound = false;
                     }
                     if (time > (int)(timeMax * 0.2f) && time < (int)(timeMax * 0.75f))
-                    {
                         CanHit = true;
-
-                        Vector2 particleVel = new Vector2(0, 10 * -Projectile.ai[1] * Owner.direction).RotatedBy(FinalRotation + MathHelper.ToRadians(-45));
-                        Vector2 particlePos = Owner.Center + (new Vector2(Main.rand.Next(10, 90), 0).RotatedBy(FinalRotation + MathHelper.ToRadians(-45)));
-
-                        Dust dust = Dust.NewDustPerfect(particlePos, 79);
-                        dust.noGravity = true;
-                        dust.scale = Main.rand.NextFloat(0.85f, 1.3f);
-                        dust.velocity = -particleVel.RotatedByRandom(0.2f);
-                    }
                     else
                         CanHit = false;
 
@@ -173,14 +163,14 @@ namespace CalamityMod.Projectiles.Melee
                     {
                         for (int i = 0; i < 4; i++)
                         {
-                            Dust dust = Dust.NewDustPerfect(Owner.Center + (new Vector2(100, 0).RotatedBy(FinalRotation + MathHelper.ToRadians(-45)).RotatedByRandom(0.3f)), ModContent.DustType<LightDust>(), Vector2.One.RotatedByRandom(MathHelper.Pi) * 0.6f, 0, default, Main.rand.NextFloat(1.15f, 1.5f));
+                            Dust dust = Dust.NewDustPerfect(Owner.Center + (new Vector2(115, 0).RotatedBy(FinalRotation + MathHelper.ToRadians(-45)).RotatedByRandom(0.3f)), ModContent.DustType<LightDust>(), Vector2.One.RotatedByRandom(MathHelper.Pi) * 0.6f, 0, default, Main.rand.NextFloat(1.15f, 1.5f));
                             dust.noGravity = true;
                             dust.color = Main.rand.NextBool() ? Color.Orange :Color.OrangeRed;
                         }
                         float randRot = Main.rand.NextFloat(-30, -60);
                         Vector2 dustVel = (new Vector2(0, 8 * -Projectile.ai[1] * Owner.direction)).RotatedBy(FinalRotation + MathHelper.ToRadians(randRot));
 
-                        GeneralParticleHandler.SpawnParticle(new SparkParticle(Owner.Center + (new Vector2(100, 0).RotatedBy(FinalRotation + MathHelper.ToRadians(-45)).RotatedByRandom(0.3f)), dustVel, false, 23, Main.rand.NextFloat(0.4f, 0.8f), Main.rand.NextBool(4) ? Color.Orange : Color.OrangeRed));
+                        GeneralParticleHandler.SpawnParticle(new SparkParticle(Owner.Center + (new Vector2(115, 0).RotatedBy(FinalRotation + MathHelper.ToRadians(-45)).RotatedByRandom(0.3f)), dustVel, false, 23, Main.rand.NextFloat(0.4f, 0.8f), Main.rand.NextBool(4) ? Color.Orange : Color.OrangeRed));
                     }   
                 }
             }
@@ -210,8 +200,6 @@ namespace CalamityMod.Projectiles.Melee
                 dust2.color = Main.rand.NextBool() ? Color.Orange : Color.OrangeRed;
             }
 
-
-            float bladeValue = -1;
             for (int x = 0; x < Main.maxProjectiles; x++)
             {
                 Projectile projectile = Main.projectile[x];
@@ -255,7 +243,7 @@ namespace CalamityMod.Projectiles.Melee
                     Main.EntitySpriteDraw(tex.Value, Projectile.Center - Main.screenPosition + drawOffset + new Vector2(0, Owner.gfxOffY), tex.Frame(1, FrameCount, 0, Frame), auraColor, Projectile.rotation + RotationOffset + r, FlipAsSword ? new Vector2(tex.Width() - SpriteOrigin.X, SpriteOrigin.Y) : SpriteOrigin, Projectile.scale, spriteEffects != SpriteEffects.None ? spriteEffects : (FlipAsSword ? SpriteEffects.FlipHorizontally : SpriteEffects.None));
                 }
 
-                Main.EntitySpriteDraw(swoosh.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Owner.gfxOffY), null, Color.Orange with { A = 0 } * fadeIn * 0.2f, (FinalRotation + MathHelper.ToRadians(45)) + MathHelper.ToRadians(Projectile.ai[1] == 1 ? -95 : 95) * -Owner.direction, swoosh.Size() * 0.5f, Projectile.scale * 0.33f * hitboxMult, SpriteEffects.None);
+                //Main.EntitySpriteDraw(swoosh.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Owner.gfxOffY), null, Color.Orange with { A = 0 } * (float)Math.Pow(fadeIn, 20) * 0.2f, (FinalRotation + MathHelper.ToRadians(45)) + MathHelper.ToRadians(-Projectile.ai[1] * 95 * fadeIn) * -Owner.direction, swoosh.Size() * 0.5f, Projectile.scale * 0.33f * hitboxMult, SpriteEffects.None);
                 Main.EntitySpriteDraw(swoosh.Value, Projectile.Center - Main.screenPosition + new Vector2(0, Owner.gfxOffY), null, Color.OrangeRed with { A = 0 } * fadeIn * 0.5f, (FinalRotation + MathHelper.ToRadians(45)) + MathHelper.ToRadians(Projectile.ai[1] == 1 ? -70 : 70) * -Owner.direction, swoosh.Size() * 0.5f, Projectile.scale * 0.25f * hitboxMult, SpriteEffects.None);
 
 

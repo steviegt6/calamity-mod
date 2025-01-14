@@ -115,7 +115,7 @@ namespace CalamityMod.Projectiles.Melee
                     }
 
                     Projectile.Center = stabbedTarget.Center + impalePos;
-                    if ((stabbedTarget.life <= 0) || stabbedTarget == null || Projectile.localAI[0] == 5)
+                    if ((stabbedTarget.life <= 0) || stabbedTarget == null || Projectile.localAI[0] == 5 || !stabbedTarget.active)
                     {
                         Projectile.timeLeft = Lifetime;
                         stabbedTarget.Calamity().demonSwordImpales--;
@@ -184,19 +184,17 @@ namespace CalamityMod.Projectiles.Melee
             if (Projectile.timeLeft > Lifetime - fadeOutTime)
                 Projectile.timeLeft = Lifetime - fadeOutTime;
             Projectile.Opacity = Utils.GetLerpValue(0, Lifetime - fadeOutTime, Projectile.timeLeft, true);
-            for (int i = 0; i < 2; i++)
+
+            Vector2 dustVel = new Vector2(10, 10).RotatedByRandom(Math.PI) * Main.rand.NextFloat(0.2f, 1f) * Projectile.Opacity;
+            if (Main.rand.NextBool(4))
             {
-                Vector2 dustVel = new Vector2(10, 10).RotatedByRandom(Math.PI) * Main.rand.NextFloat(0.2f, 1f) * Projectile.Opacity;
-                if (Main.rand.NextBool(4))
-                {
-                    Dust dust = Dust.NewDustPerfect(Projectile.Center, ModContent.DustType<LightDust>(), dustVel, 0, default, Main.rand.NextFloat(1.1f, 1.4f));
-                    dust.noGravity = true;
-                    dust.color = Main.rand.NextBool() ? Color.Red : Color.Crimson;
-                    dust.noLight = true;
-                    dust.noLightEmittence = true;
-                    dust.alpha = 100;
-                    dust.velocity += Projectile.velocity;
-                }
+                Dust dust = Dust.NewDustPerfect(Projectile.Center, ModContent.DustType<LightDust>(), dustVel, 0, default, Main.rand.NextFloat(1.1f, 1.4f));
+                dust.noGravity = true;
+                dust.color = Main.rand.NextBool() ? Color.Red : Color.Crimson;
+                dust.noLight = true;
+                dust.noLightEmittence = true;
+                dust.alpha = 100;
+                dust.velocity += Projectile.velocity;
             }
         }
         public void throwAnimation()
@@ -225,6 +223,8 @@ namespace CalamityMod.Projectiles.Melee
                 
                 Projectile.ai[2] = target.whoAmI;
 
+                if (target.Calamity().demonSwordImpales < 0)
+                    target.Calamity().demonSwordImpales = 0;
                 if (target.Calamity().demonSwordImpales >= 3)
                 {
                     float bladeValue = -1;
@@ -310,7 +310,7 @@ namespace CalamityMod.Projectiles.Melee
         }
         public override bool? CanDamage()
         {
-            if (ChargeProgress < 1 || fadingOut || stuckInGround || stuckInTarget)
+            if (ChargeProgress < 1 || fadingOut || stuckInGround || stuckInTarget || (Projectile.numHits > 0 && !exitedTarget))
                 return false;
 
             return base.CanDamage();
