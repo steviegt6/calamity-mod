@@ -92,6 +92,7 @@ namespace CalamityMod.Projectiles.Melee
                 Owner.Calamity().killModeCooldown = KillMode.cooldownMax;
                 DrawUnconditionally = false;
                 Projectile.Kill();
+                Owner.Calamity().demonSwordKillMode = false;
                 return;
             }
             if (killModeCD.timeLeft < KillMode.cooldownMax)
@@ -227,10 +228,15 @@ namespace CalamityMod.Projectiles.Melee
 
             bool hasKillMode = Owner.Calamity().cooldowns.TryGetValue(KillMode.ID, out CooldownInstance killModeCD);
 
-            target.AddBuff(ModContent.BuffType<DeepBrimstoneFlames>(), 300);
+            int bonusDamage = 60;
+            if (target.Calamity().deepBrimstoneFlamesBonusDamage <= bonusDamage)
+            {
+                target.Calamity().deepBrimstoneFlamesBonusDamage = bonusDamage;
+                target.AddBuff(ModContent.BuffType<DeepBrimstoneFlames>(), 180);
+            }
 
             Vector2 launchVel = Utils.DirectionTo(Owner.Center, Owner.Calamity().mouseWorld);
-            CalamityUtils.MoveNPC(target, launchVel, 12, true);
+            CalamityUtils.MoveNPC(target, launchVel, 13, true);
 
             int dustNum = (int)MathHelper.Clamp(12 - Projectile.numHits * 3, 3, 12);
             for (int i = 0; i < dustNum; i++)
@@ -255,10 +261,10 @@ namespace CalamityMod.Projectiles.Melee
             for (int x = 0; x < Main.maxProjectiles; x++)
             {
                 Projectile projectile = Main.projectile[x];
-                if (projectile.owner == Projectile.owner && projectile.type == ModContent.ProjectileType<ForbiddenOathbladeThrownBlade>() && projectile.ai[2] == target.whoAmI)
+                if (projectile.active && projectile.owner == Projectile.owner && projectile.type == ModContent.ProjectileType<ForbiddenOathbladeThrownBlade>() && projectile.ai[2] == target.whoAmI && projectile.localAI[0] != 5)
                 {
                     projectile.localAI[0] = 5;
-                    projectile.velocity = (launchVel * 16.5f).RotatedByRandom(0.2f);
+                    projectile.velocity = (launchVel * 16.5f).RotatedByRandom(0.25f);
                     Owner.Calamity().demonSwordKillMode = true;
                     if (hasKillMode)
                         killModeCD.timeLeft = KillMode.cooldownMax + KillMode.buffMax;

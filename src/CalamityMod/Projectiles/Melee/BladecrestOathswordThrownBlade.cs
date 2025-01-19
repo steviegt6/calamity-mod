@@ -135,7 +135,6 @@ namespace CalamityMod.Projectiles.Melee
                 {
                     if (Projectile.velocity.Y < 14)
                         Projectile.velocity.Y += 0.1f * (bounces > 0 ? 4 : 1);
-                    Projectile.ai[2] = 0;
                 }
 
                 if (fadingOut)
@@ -233,13 +232,14 @@ namespace CalamityMod.Projectiles.Melee
                     for (int x = 0; x < Main.maxProjectiles; x++)
                     {
                         Projectile projectile = Main.projectile[x];
-                        if (projectile.owner == Projectile.owner && projectile.type == Projectile.type && projectile.ai[2] == Projectile.ai[2] && projectile.timeLeft > (Lifetime - fadeOutTime) && (bladeValue == -1 || bladeValue > projectile.ai[1]))
+                        if (projectile.owner == Projectile.owner && projectile.type == Projectile.type && Projectile.localAI[0] != 5 && projectile.ai[2] == Projectile.ai[2] && projectile.timeLeft > (Lifetime - fadeOutTime) && (bladeValue == -1 || bladeValue > projectile.ai[1]))
                         {
                             bladeValue = projectile.ai[1];
                             ejectedBlade = projectile;
                         }
                     }
                     ejectedBlade.localAI[0] = 5;
+                    ejectedBlade.ai[1] += 1000;
                     ejectedBlade.velocity = Projectile.velocity.RotatedByRandom(0.2f);
 
                     for (int i = 0; i < 8; i++)
