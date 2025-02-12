@@ -21,6 +21,8 @@ namespace CalamityMod.Tiles.SunkenSea
             Main.tileFrameImportant[Type] = true;
             Main.tileObsidianKill[Type] = true;
             Main.tileSpelunker[Type] = true;
+            Main.tileShine[Type] = 2000;
+            Main.tileShine2[Type] = true;
 
             HitSound = SoundID.Item27;
             DustType = 67;
@@ -71,7 +73,7 @@ namespace CalamityMod.Tiles.SunkenSea
             bool lessLightDueToLowWater = tile.LiquidAmount > 50 && tile.LiquidType == LiquidID.Water;
 
             //Blue
-            Color blue = new Color(67, 187, 204);
+            Color blue = new Color(202, 236, 238);
             Color darkviolet = new Color(18, 67, 116);
             Color value = Color.Lerp(blue, darkviolet, (MathF.Sin(-j / 80f + Main.GameUpdateCount * 0.017f + i / 40f) + 1f) / 2f);
             Color value1 = Color.Lerp(blue, darkviolet, (MathF.Sin((j - 10) / 50f + Main.GameUpdateCount * 0.064f + -i / 30f) + 1f) / 2f);
