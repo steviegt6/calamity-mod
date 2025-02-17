@@ -125,7 +125,7 @@ namespace CalamityMod.Projectiles.Typeless
                     if (!outOfRange)
                         Projectile.velocity = Projectile.velocity.RotatedBy(0.0065f * (energyNumber % 2 == 0 ? -1 : 1)) * 1.004f;
 
-                    if (soundCooldown == 0 && Main.rand.NextBool(3500 * Projectile.MaxUpdates) && visuals)
+                    if (soundCooldown == 0 && Main.rand.NextBool(3000 * Projectile.MaxUpdates) && visuals && time > 1200) // They will make sounds but only if they've been idle for a while
                     {
                         SoundStyle certainlyNotADeadChild = new("CalamityMod/Sounds/Item/AmuletVox", 6);
                         soundSlot = SoundEngine.PlaySound(certainlyNotADeadChild with { Volume = 0.3f, Pitch = Main.rand.NextFloat(-0.1f, 0.1f), MaxInstances = -1 }, Projectile.Center);
