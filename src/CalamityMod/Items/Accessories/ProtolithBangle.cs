@@ -10,7 +10,7 @@ namespace CalamityMod.Items.Accessories
     {
         public new string LocalizationCategory => "Items.Accessories";
         public static int cooldown = 420;
-        public static int damage = 65;
+        public static int damage = 68;
         public override void SetDefaults()
         {
             Item.width = 34;
@@ -29,8 +29,10 @@ namespace CalamityMod.Items.Accessories
         {
             CreateRecipe().
                 AddIngredient<BlackGlassBand>().
-                AddRecipeGroup("Boss2Material", 5).
-                AddIngredient(ItemID.Marble, 35).
+                AddRecipeGroup("Boss2Material", 15).
+                AddIngredient(ItemID.Marble, 45).
+                AddIngredient(ItemID.Ruby, 3).
+                AddIngredient(ItemID.Lens, 5).
                 AddTile(TileID.Anvils).
                 Register();
         }
