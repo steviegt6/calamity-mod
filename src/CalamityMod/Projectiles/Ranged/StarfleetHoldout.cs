@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using CalamityMod.Dusts;
 using CalamityMod.Items.Weapons.Ranged;
 using CalamityMod.Particles;
@@ -38,9 +39,10 @@ namespace CalamityMod.Projectiles.Ranged
         public Vector2 recoilDirection;
         public bool setVel = true;
         public float glowIntensity = 1;
-        public Color c1 = new Color (192, 10, 111);
-        public Color c2 = Color.Coral;
-        public Color c3 = Color.DarkOrange;
+        public Color c1 = new Color(164, 47, 160);
+        public Color c2 = new Color(227, 97, 72);
+        public Color c3 = new Color(193, 255, 146);
+        public Color shiftColor;
         public ref float starburstCooldown => ref Projectile.ai[2];
         public bool naildriver => ((starburstTimer <= starburstPerfectTime + perfectLeniancy) && (starburstTimer >= starburstPerfectTime - perfectLeniancy)); // if within perfect frame window
         public bool scattershot => !naildriver && ((starburstTimer <= starburstPerfectTime + goodLeniancy) && (starburstTimer >= starburstPerfectTime - goodLeniancy)); // If within early or late frame window
@@ -55,6 +57,18 @@ namespace CalamityMod.Projectiles.Ranged
         }
         public override void HoldoutAI()
         {
+            float rate = (time * 0.05f);
+            List<Color> eColors = new List<Color>()
+                {
+                    c1,
+                    c2,
+                    c3,
+                };
+            int colorIndex = (int)(rate / 2 % eColors.Count);
+            Color currentColor = eColors[colorIndex];
+            Color nextColor = eColors[(colorIndex + 1) % eColors.Count];
+            shiftColor = Color.Lerp(currentColor, nextColor, rate % 2f > 1f ? 1f : rate % 1f);
+
             SetUsage = false;
             bool doingNothing = shootingCooldown == 0 && starburstCooldown == 0 && starburstTimer == 0;
             if (lastUseTime == 0 || doingNothing)
@@ -85,7 +99,7 @@ namespace CalamityMod.Projectiles.Ranged
                 if (starburstTimer < starburstPerfectTime / 2)
                     OffsetLengthFromArm = 25 - 12 * (1 - (float)Math.Pow(Utils.GetLerpValue(starburstPerfectTime / 2 - 1, 0, starburstTimer, true), 5));
                 else
-                    OffsetLengthFromArm = 18 + 20 * ((float)Math.Pow(Utils.GetLerpValue(starburstPerfectTime / 2, starburstPerfectTime - 1, starburstTimer, true), 8));
+                    OffsetLengthFromArm = 13 + 20 * ((float)Math.Pow(Utils.GetLerpValue(starburstPerfectTime / 2, starburstPerfectTime - 1, starburstTimer, true), 8));
 
                 if (starburstTimer == starburstPerfectTime)
                     FireStarburst();
@@ -106,7 +120,7 @@ namespace CalamityMod.Projectiles.Ranged
         {
             float slowdown = (float)Math.Pow(Utils.GetLerpValue(recoilTimerMax / 2, recoilTimerMax, Math.Max(shootingCooldown, starburstCooldown), true), 4);
             Vector2 movement = recoilDirection * (recoilIntensity) * slowdown;
-            if (Collision.SolidCollision(Owner.Center + movement, (int)(Owner.width * 1.1f), (int)(Owner.height * 1.1f)))
+            if (Collision.SolidCollision(Owner.Center + movement, (int)(Owner.width * 1.1f), (int)(Owner.height * 1.1f)) || !Owner.Calamity().mouseRight)
             {
                 recoilIntensity = 0;
                 return;
@@ -129,9 +143,9 @@ namespace CalamityMod.Projectiles.Ranged
             // 50% chance to not consume ammo
             Owner.PickAmmo(HeldItem, out _, out _, out _, out _, out _, Main.rand.NextBool());
 
-            SoundStyle shotgunFire = new("CalamityMod/Sounds/Item/StarmadaFire");
+            SoundStyle shotgunFire = new("CalamityMod/Sounds/Item/StarfleetFire");
             for (int i = 0; i < (naildriver ? 2 : 1); i++)
-                SoundEngine.PlaySound(shotgunFire with { Volume = 0.7f, Pitch = ((naildriver && i == 0) ? -0.2f : 0f), MaxInstances = 2 }, Projectile.Center);
+                SoundEngine.PlaySound(shotgunFire with { Volume = 0.7f, Pitch = ((naildriver && i == 0) ? 0f : 0.2f), MaxInstances = 2 }, Projectile.Center);
             // Perfects have longer cooldown
             int cooldown = (naildriver ? naildriverCooldown : lastUseTime);
             recoilTimerMax = cooldown;
@@ -142,10 +156,10 @@ namespace CalamityMod.Projectiles.Ranged
 
             for (int i = 0; i < 6; i++)
             {
-                float randomVel = Main.rand.NextFloat(0.7f, 1.1f);
+                float randomVel = Main.rand.NextFloat(0.8f, 1f);
                 float damageMult = (naildriver || scattershot) ? 2f : 1f;
                 float spread = (naildriver ? 0.06f : scattershot ? 0.9f : 0.25f);
-                Projectile shotgun = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), GunTipPosition, randomVel * Projectile.velocity.RotatedByRandom(spread) * 8, ModContent.ProjectileType<StarfleetStar>(), (int)(Projectile.damage * damageMult), Projectile.knockBack, Projectile.owner);
+                Projectile shotgun = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), GunTipPosition, randomVel * Projectile.velocity.RotatedByRandom(spread) * 8, ModContent.ProjectileType<StarfleetStar>(), (int)(Projectile.damage * damageMult), Projectile.knockBack, Projectile.owner, 0, 0, Main.rand.Next(0, 300 + 1));
                 shotgun.extraUpdates = naildriver ? 9 : scattershot ? 7 : 3;
             }
             for (int i = 0; i < 25; i++)
@@ -156,7 +170,7 @@ namespace CalamityMod.Projectiles.Ranged
                 dust.scale = (Main.rand.NextFloat(1.4f, 1.8f) - Math.Abs(variance)) * 3f;
                 dust.velocity = Projectile.velocity.RotatedBy(variance) * Main.rand.NextFloat(18f, 19f) * (float)Math.Pow(1 - Math.Abs(variance), 2);
                 dust.noGravity = true;
-                dust.color = Color.Lerp(c1, c3, Main.rand.NextFloat(0f, 1f));
+                dust.color = GetRandomColor();
                 dust.fadeIn = 4.75f;
             }
 
@@ -172,8 +186,6 @@ namespace CalamityMod.Projectiles.Ranged
         {
             if (Owner.Calamity().GeneralScreenShakePower < 7)
                 Owner.Calamity().GeneralScreenShakePower = 7;
-            if (OffsetLengthFromArm > 10)
-                OffsetLengthFromArm = 10;
             recoilDirection = -Projectile.velocity;
             if (recoilIntensity < 15)
                 recoilIntensity = 15;
@@ -191,14 +203,14 @@ namespace CalamityMod.Projectiles.Ranged
             for (int i = 0; i < 14; i++)
             {
                 float dist = Main.rand.NextFloat(0, 3);
-                Particle forwardJet = new CustomSpark(GunTipPosition + Main.rand.NextVector2CircularEdge(dist * 5, dist * 5), Projectile.velocity * Main.rand.NextFloat(4, 5) * (6 - dist * 2), "CalamityMod/Particles/ForwardSmear", false, (int)(Main.rand.Next(9, 15 + 1) + (dist * 3)), Main.rand.NextFloat(0.1f, 0.2f), Color.Lerp(c1, c3, Main.rand.NextFloat(0f, 1f)), new Vector2(1f, 1f), shrinkSpeed: 0.3f);
+                Particle forwardJet = new CustomSpark(GunTipPosition + Main.rand.NextVector2CircularEdge(dist * 5, dist * 5), Projectile.velocity * Main.rand.NextFloat(4, 5) * (6 - dist * 2), "CalamityMod/Particles/ForwardSmear", false, (int)(Main.rand.Next(9, 15 + 1) + (dist * 3)), Main.rand.NextFloat(0.1f, 0.2f), GetRandomColor(), new Vector2(1f, 1f), shrinkSpeed: 0.3f);
                 GeneralParticleHandler.SpawnParticle(forwardJet);
             }
             for (int i = 0; i < 34; i++)
             {
                 float rot = Main.rand.NextFloat(0.05f, 0.35f) * (Main.rand.NextBool() ? -1 : 1);
                 Vector2 startVel = Projectile.velocity.RotatedBy(rot) * Main.rand.NextFloat(8, 18) * (Main.rand.NextBool(4) ? 2f : 1);
-                Particle stars = new VelChangingSpark(GunTipPosition, startVel, startVel.RotatedBy(rot * 5), "CalamityMod/Particles/PulseStar", Main.rand.Next(25, 45 + 1), Main.rand.NextFloat(0.1f, 0.35f), Color.Lerp(c1, c3, Main.rand.NextFloat(0f, 1f)), new Vector2(1f, 1f), shrinkSpeed: Main.rand.NextFloat(0.02f, 0.06f), lerpRate: 0.02f, glowCenter: true);
+                Particle stars = new VelChangingSpark(GunTipPosition, startVel, startVel.RotatedBy(rot * 5), "CalamityMod/Particles/PulseStar", Main.rand.Next(25, 45 + 1), Main.rand.NextFloat(0.1f, 0.35f), GetRandomColor(), new Vector2(1f, 1f), shrinkSpeed: Main.rand.NextFloat(0.02f, 0.06f), lerpRate: 0.02f, glowCenter: true);
                 GeneralParticleHandler.SpawnParticle(stars);
             }
             int parts = 60;
@@ -211,11 +223,22 @@ namespace CalamityMod.Projectiles.Ranged
 
                 float size = Utils.GetLerpValue(0, -4, intenededVel.X, true);
                 float width = Utils.GetLerpValue(0, 4 * Math.Sign(fxVel.X), fxVel.X, true);
+                Color clr = (size <= 0.5f ? Color.Lerp(c3, c2, size * 2) : Color.Lerp(c2, c1, size * 2 - 1f));
 
-                Particle aura = new CustomSpark(fxPlace, fxVel * 1.2f, "CalamityMod/Particles/BloomCircle", false, (int)(15 + size * 5), 0.35f + size * 0.2f, Color.Lerp(c1, c3, Main.rand.NextFloat(0f, 1f)) * 0.7f, new Vector2(1f + width * size, 1f), glowCenter: true, glowOpacity: size * 0.85f, glowCenterScale: 0.75f);
+                Particle aura = new CustomSpark(fxPlace, fxVel * 1.2f, "CalamityMod/Particles/BloomCircle", false, (int)(15 + size * 5), 0.35f + size * 0.2f, clr * 0.7f, new Vector2(1f + width * size, 1f), glowCenter: true, glowOpacity: size * 0.85f, glowCenterScale: 0.75f);
                 GeneralParticleHandler.SpawnParticle(aura);
 
             }
+        }
+        public Color GetRandomColor()
+        {
+            Color useColor = Main.rand.Next(4) switch
+            {
+                0 => c1,
+                1 => c2,
+                _ => c3,
+            };
+            return useColor;
         }
         public override bool PreDraw(ref Color lightColor)
         {
@@ -236,14 +259,14 @@ namespace CalamityMod.Projectiles.Ranged
             float attackMult = (float)Math.Pow(Utils.GetLerpValue(0, starburstPerfectTime - 1, starburstTimer, true), 2);
             float sine2 = (float)Math.Sin(Main.GlobalTimeWrappedHourly * 55.5f / MathHelper.Pi);
             float fastSine = (float)Math.Sin(time * 0.2f);
-            Color glowColor = Color.Lerp(c2, c3, 1 + sine);
+            Color glowColor = shiftColor;
 
             if (starburstTimer > 0 && starburstCooldown == 0)
             {
                 for (int i = 0; i < draws; i++)
                 {
                     Vector2 drawOffset = (MathHelper.TwoPi * i / draws).ToRotationVector2().RotatedBy(time * 2);
-                    Main.EntitySpriteDraw(texture, drawPosition + drawOffset * 6 * attackMult, null, c2 with { A = 0 } * 0.7f * attackMult, drawRotation, rotationPoint, Projectile.scale * Owner.gravDir, flipSprite);
+                    Main.EntitySpriteDraw(texture, drawPosition + drawOffset * 6 * attackMult, null, shiftColor with { A = 0 } * 0.7f * attackMult, drawRotation, rotationPoint, Projectile.scale * Owner.gravDir, flipSprite);
                 }
             }
             
@@ -260,9 +283,9 @@ namespace CalamityMod.Projectiles.Ranged
             {
                 for (int i = 0; i < 6; i++)
                 {
-                    // the electric orb at the tip
-                    Color orbColor = Color.Lerp(Color.Lerp(c1, c3, (i + 2) / 6), Color.White, i / 6) with { A = 0 } * 0.5f;
-                    Vector2 scale = new Vector2(Math.Abs(sine2 * 0.5f) + 0.1f, 1) * (0.05f + i * 0.01f) * attackMult * Main.rand.NextFloat(0.9f, 1.1f) * 5;
+                    // The shining orb at the tip
+                    Color orbColor = shiftColor with { A = 0 } * 0.5f;
+                    Vector2 scale = new Vector2(Math.Abs(sine2 * 0.5f) + 0.1f, 1) * (0.05f + i * 0.01f) * attackMult * Main.rand.NextFloat(0.9f, 1.1f) * 8.5f;
                     Main.EntitySpriteDraw(orb, GunTipPosition - Main.screenPosition, null, orbColor, Main.rand.NextFloat(-5, 5), orb.Size() * 0.5f, scale, SpriteEffects.None);
                 }
             }
