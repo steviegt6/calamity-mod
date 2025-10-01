@@ -1,4 +1,7 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using System.Collections.Generic;
+using CalamityMod.CalPlayer;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
@@ -9,46 +12,93 @@ namespace CalamityMod.Projectiles.Rogue
     public class MoonSigil : ModProjectile, ILocalizedModType
     {
         public new string LocalizationCategory => "Projectiles.Rogue";
-        public override void SetStaticDefaults() => ProjectileID.Sets.CultistIsResistantTo[Type] = true;
         public override void SetDefaults()
         {
             Projectile.width = 20;
             Projectile.height = 20;
+            Projectile.scale = 0.9f;
             Projectile.friendly = true;
-            Projectile.penetrate = 2;
+            Projectile.penetrate = -1;
             Projectile.ignoreWater = true;
-            Projectile.timeLeft = 250;
-            Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 10;
-            Projectile.DamageType = RogueDamageClass.Instance;
+            Projectile.timeLeft = 18000;
+            Projectile.penetrate = -1;
+            Projectile.tileCollide = false;
+            Projectile.extraUpdates = 1;
         }
 
         public override void AI()
         {
-            if (Projectile.timeLeft < 52)
+            bool isActive = Projectile.type == ModContent.ProjectileType<MoonSigil>();
+            Player player = Main.player[Projectile.owner];
+            CalamityPlayer modPlayer = player.Calamity();
+            if (!modPlayer.moonCrown)
             {
-                Projectile.alpha += 5;
-                Projectile.scale -= 0.013f;
-            }
-            if (Projectile.alpha >= 255)
-            {
-                Projectile.alpha = 255;
-                Projectile.Kill();
+                Projectile.active = false;
+                modPlayer.mageCrownCount = 0;
                 return;
             }
+            if (isActive)
+            {
+                if (player.dead)
+                {
+                    modPlayer.moonCrown = false;
+                }
+                if (modPlayer.moonCrown)
+                {
+                    Projectile.timeLeft = 2;
+                }
+            }
+            Projectile.rotation += MathHelper.ToRadians(1.3f);
 
-            CalamityUtils.HomeInOnNPC(Projectile, !Projectile.tileCollide, 300f, 8f, 20f);
-        }
-
-        // Reduce damage of projectiles if more than the cap are active
-        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
-        {
-            int cap = 5;
-            float capDamageFactor = 0.05f;
+            int cap = modPlayer.mageCrownCount;
             int excessCount = Main.player[Projectile.owner].ownedProjectileCounts[Type] - cap;
-            modifiers.SourceDamage *= MathHelper.Clamp(1f - (capDamageFactor * excessCount), 0f, 1f);
-        }
+            if (excessCount > cap)
+            {
+                Projectile.Kill();
+            }
+            int sigils = 0;
+            int sigilAmt = 0;
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                if (Main.projectile[i].active && Main.projectile[i].owner == Projectile.owner && Main.projectile[i].type == Projectile.type)
+                {
+                    if (Main.projectile[i] == Projectile)
+                    {
+                        sigils = sigilAmt;
+                    }
+                    sigilAmt++;
+                }
+            }
+            float f = ((float)sigils / (float)sigilAmt + player.miscCounterNormalized * 2f) * ((float)Math.PI * 2f);
+            float num = 24f + (float)sigilAmt * 4.5f;
+            Vector2 vector = player.position - player.oldPosition;
+            base.Projectile.Center += vector;
+            Vector2 vector2 = f.ToRotationVector2();
+            Projectile.localAI[0] = vector2.Y;
+            Vector2 value = (player.Center + new Vector2(0f, 5f)) + vector2 * new Vector2(1f, 0.05f) * num;
+            base.Projectile.Center = value;
 
+            if (!Projectile.FinalExtraUpdate())
+                return;
+
+            // Give off some light
+            float lightScalar = Main.rand.NextFloat(0.9f, 1.1f) * Main.essScale;
+            Lighting.AddLight(Projectile.Center, 0.3f * lightScalar, 0.26f * lightScalar, 0.15f * lightScalar);
+
+            Vector2 direction = player.Center - Projectile.Center;
+            direction.Normalize();
+            direction *= 6f;
+            if (direction.X >= 0.25f)
+            {
+                Projectile.direction = -1;
+            }
+            else if (direction.X < -0.25f)
+            {
+                Projectile.direction = 1;
+            }
+            Projectile.spriteDirection = Projectile.direction;
+
+        }
         public override void OnKill(int timeLeft)
         {
             float dustSp = 0.2f;
@@ -68,10 +118,27 @@ namespace CalamityMod.Projectiles.Rogue
                 dustSp = 0.2f;
             }
         }
-
-        public override void PostDraw(Color lightColor)
+        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("CalamityMod/Projectiles/Rogue/MoonSigil").Value;
+            if (Projectile.localAI[0] < 0)
+            {
+                overPlayers.Add(index);
+            }
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
+            Player player = Main.player[Projectile.owner];
+            CalamityPlayer modPlayer = player.Calamity();
+            if (modPlayer.mageCrownCount >= 10)
+            {
+                for (int i = 0; i < 6; i++)
+                {
+                    Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, null, (Color.Teal * 0.5f) with { A = 0 }, Projectile.rotation, texture.Size() * 0.5f, Projectile.scale * 1.1f, SpriteEffects.None, 0f);
+                }
+            }
+            Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, texture.Size() * 0.5f, Projectile.scale * 0.9f, SpriteEffects.None, 0);
             Main.spriteBatch.Draw
             (
                 texture,
@@ -84,10 +151,12 @@ namespace CalamityMod.Projectiles.Rogue
                 Color.White,
                 Projectile.rotation,
                 new Vector2(10, 10),
-                Projectile.scale,
+                Projectile.scale * 0.9f,
                 SpriteEffects.None,
                 0f
             );
+            return false;
         }
+        public override bool? CanDamage() => false;
     }
 }
