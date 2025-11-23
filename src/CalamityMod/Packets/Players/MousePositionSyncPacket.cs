@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using CalamityMod.CalPlayer;
+using Microsoft.Xna.Framework;
 using Terraria;
 
 namespace CalamityMod.Packets
@@ -31,7 +32,9 @@ namespace CalamityMod.Packets
             if (player is null)
                 return;
 
-            player.mouseWorldDeltaFromPlayer = new(deltaX, deltaY);
+            var delta = new Vector2(deltaX, deltaY);
+            player.mouseWorldDeltaFromPlayer = delta;
+            player.mouseRotationFromPlayer = delta.ToRotation();
 
             if (Main.dedServ)
                 Send(player, ignoreClient: sender);
