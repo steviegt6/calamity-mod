@@ -58,7 +58,7 @@ namespace CalamityMod.Projectiles.Rogue
             var cplayer = player.Calamity();
             if (Projectile.Opacity > 0)
             {
-                cplayer.temporaryStealthMax = 10;
+                cplayer.temporaryStealthMax = 0.1f;
                 cplayer.temporaryStealthTimer = 2;
             }
 
