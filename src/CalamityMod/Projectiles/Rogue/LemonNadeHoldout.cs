@@ -62,10 +62,9 @@ namespace CalamityMod.Projectiles.Rogue
                 cplayer.temporaryStealthTimer = 2;
             }
 
-            //MOVE SECONDS TO LemonNade.cs ITEM
             var avgStealth = 0.8f * cplayer.stealthGenMoving + 0.2f * cplayer.stealthGenStandstill;
-            var explodeTimeGoal = CalamityUtils.SecondsToFrames(2) / avgStealth;
-            var stealthTime = explodeTimeGoal * 0.9f;
+            var stealthTime = CalamityUtils.SecondsToFrames(2) / avgStealth;
+            var explodeTimeGoal = stealthTime + 30;
 
             if (Projectile.FinalExtraUpdate() && inStartup)
                 if (explodeTimer < explodeTimeGoal)
