@@ -134,6 +134,11 @@ Mods: {
 				Tooltip: Plays 'Raw, Unfiltered Calamity' by DM DOKURO
 			}
 
+			CalamitasCompleteMusicBox: {
+				DisplayName: Music Box (Calamitas - Complete)
+				Tooltip: Plays 'Stained, Brutal Calamity' by DM DOKURO
+			}
+
 			CalamitasDefeatMusicBox: {
 				DisplayName: Music Box (Calamitas - Defeat)
 				Tooltip: Plays 'Stained, Brutal Calamity (Acceptance)' by DM DOKURO
@@ -351,6 +356,7 @@ Mods: {
 					BrimstoneCrags: The Step Below Hell
 					BrimstoneElemental: Left Alone
 					CalamitasClone: Raw, Unfiltered Calamity
+					CalamitasComplete: Stained, Brutal Calamity
 					CalamitasDefeat: Stained, Brutal Calamity (Acceptance)
 					CalamitasDefeat_LongFade: Stained, Brutal Calamity (Acceptance)
 					CalamitasPhase1: Stained, Brutal Calamity (Grief)

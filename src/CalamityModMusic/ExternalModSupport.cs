@@ -93,6 +93,7 @@ namespace CalamityModMusic
             AddMusic("BrimstoneCrags", "DMDOKURO");
             AddMusic("BrimstoneElemental", "DMDOKURO");
             AddMusic("CalamitasClone", "DMDOKURO");
+            AddMusic("CalamitasComplete", "DMDOKURO");
             AddMusic("CalamitasDefeat", "DMDOKURO");
             AddMusic("CalamitasDefeat_LongFade", "DMDOKURO");
             AddMusic("CalamitasPhase1", "DMDOKURO");
