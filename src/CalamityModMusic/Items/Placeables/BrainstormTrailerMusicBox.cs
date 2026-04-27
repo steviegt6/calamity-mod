@@ -10,8 +10,6 @@ namespace CalamityModMusic.Items.Placeables
 
         public override void AddRecipes()
         {
-            var VCMM = ModLoader.TryGetMod("UnCalamityModMusic", out Mod vcmm);
-
             // Does not play in-game
             CreateRecipe().
                 AddIngredient(ItemID.MusicBoxBoss3).
@@ -21,12 +19,12 @@ namespace CalamityModMusic.Items.Placeables
                 Register();
 
             // Alternate recipe for VCMM boxes in addition to the one above
-            if (VCMM)
+            if (ModLoader.TryGetMod("UnCalamityModMusic", out Mod VCMM))
             {
                 CreateRecipe().
-                    AddIngredient(vcmm, "BrainofCthulhuMusicBox").
+                    AddIngredient(VCMM, "BrainofCthulhuMusicBox").
                     AddIngredient(ModContent.ItemType<DevourerofGodsPhase1MusicBox>()).
-                    AddIngredient(vcmm, "RainDayMusicBox"). // Temporary; should be VCMM's Thunderstorm box when added. Vanilla storm music will not play with VCMM, so a Rain box must be used for now.
+                    AddIngredient(VCMM, "RainDayMusicBox"). // Temporary; should be VCMM's Thunderstorm box when added. Vanilla storm music will not play with VCMM, so a Rain box must be used for now.
                     AddTile(TileID.TinkerersWorkbench).
                     Register();
             }

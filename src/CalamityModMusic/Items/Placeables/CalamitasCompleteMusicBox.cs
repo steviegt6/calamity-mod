@@ -10,12 +10,15 @@ namespace CalamityModMusic.Items.Placeables
         public override void SetDefaults()
         {
             base.SetDefaults();
+
             // Full "Stained, Brutal Calamity" box obtainable by exhuming one of Calamitas' boxes
-            if (ModLoader.HasMod("CalamityMod"))
-                ModLoader.GetMod("CalamityMod").Call("MakeItemExhumable", ModContent.ItemType<CalamitasPhase1MusicBox>(), Type);
-                ModLoader.GetMod("CalamityMod").Call("MakeItemExhumable", ModContent.ItemType<CalamitasPhase2MusicBox>(), Type);
-                ModLoader.GetMod("CalamityMod").Call("MakeItemExhumable", ModContent.ItemType<CalamitasPhase3MusicBox>(), Type);
-                ModLoader.GetMod("CalamityMod").Call("MakeItemExhumable", ModContent.ItemType<CalamitasDefeatMusicBox>(), Type);
+            if (ModLoader.TryGetMod("CalamityMod", out Mod calamityMod))
+            {
+                calamityMod.Call("MakeItemExhumable", ModContent.ItemType<CalamitasPhase1MusicBox>(), Type);
+                calamityMod.Call("MakeItemExhumable", ModContent.ItemType<CalamitasPhase2MusicBox>(), Type);
+                calamityMod.Call("MakeItemExhumable", ModContent.ItemType<CalamitasPhase3MusicBox>(), Type);
+                calamityMod.Call("MakeItemExhumable", ModContent.ItemType<CalamitasDefeatMusicBox>(), Type);
+            }
         }
     }
 }
