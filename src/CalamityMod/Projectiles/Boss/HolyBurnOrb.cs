@@ -252,8 +252,11 @@ namespace CalamityMod.Projectiles.Boss
         private List<Projectile> HolyBurnOrbs = [];
         private List<Projectile> HolyLights = [];
 
+        private bool NothingToDraw => (HolyBurnOrbs.Count + HolyLights.Count) <= 0;
+
         public override void Load()
         {
+            GeneralDrawLayerSystem.OnPrepareDraw += PrepareTarget;
             GeneralDrawLayerSystem.OnBeforeProjectiles += DrawOrbTrails;
             if (!Main.dedServ)
             {
@@ -261,8 +264,11 @@ namespace CalamityMod.Projectiles.Boss
             }
         }
 
-        public override void PostUpdateProjectiles()
+        private void PrepareTarget()
         {
+            if (Main.dedServ)
+                return;
+
             foreach (var item in Main.ActiveProjectiles)
             {
                 if (item.type == ModContent.ProjectileType<HolyBurnOrb>() && !HolyBurnOrbs.Contains(item))
@@ -271,34 +277,45 @@ namespace CalamityMod.Projectiles.Boss
                     HolyLights.Add(item);
             }
 
-            HolyBurnOrbs.RemoveAll(p => !p.active || p.timeLeft <= 1);
-            HolyLights.RemoveAll(p => !p.active || p.timeLeft <= 1);
-        }
+            HolyBurnOrbs.RemoveAll(p => !p.active);
+            HolyLights.RemoveAll(p => !p.active);
 
-        private void DrawOrbTrails()
-        {
-            if ((HolyBurnOrbs.Count + HolyLights.Count) > 0)
+            if (!NothingToDraw)
             {
                 using (Main.spriteBatch.Scope())
                 {
                     Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, Main.Rasterizer, null, Matrix.Identity);
                     using (TrailPixelationLease.Scope(clearColor: Color.Transparent))
                     {
-                        foreach (var item in HolyBurnOrbs)
-                            item.ModProjectile<HolyBurnOrb>().DrawTrail();
+                        if (HolyBurnOrbs.Count > 0)
+                        {
+                            foreach (var item in HolyBurnOrbs)
+                                item.ModProjectile<HolyBurnOrb>().DrawTrail();
+                        }
 
-                        foreach (var item in HolyLights)
-                            item.ModProjectile<HolyLight>().DrawTrail();
+                        if (HolyLights.Count > 0)
+                        {
+                            foreach (var item in HolyLights)
+                                item.ModProjectile<HolyLight>().DrawTrail();
+                        }
                     }
 
                     Main.spriteBatch.End();
-                    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-
-                    // Redraw at double scale to pixelate the trails.
-                    Main.spriteBatch.Draw(TrailPixelationLease.Target, Vector2.Zero, null, Color.White with { A = 0 }, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
-
-                    Main.spriteBatch.End();
                 }
+            }
+        }
+
+        private void DrawOrbTrails()
+        {
+            if (Main.dedServ || NothingToDraw)
+                return;
+
+            // Redraw at double scale to pixelate the trails.
+            using (Main.spriteBatch.Scope())
+            {
+                Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+                Main.spriteBatch.Draw(TrailPixelationLease.Target, Vector2.Zero, null, Color.White with { A = 0 }, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                Main.spriteBatch.End();
             }
         }
     }
