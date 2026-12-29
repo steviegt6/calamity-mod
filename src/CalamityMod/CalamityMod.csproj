@@ -6,6 +6,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\AssetGen\AssetGen.csproj" OutputItemType="TmlAssetGenerator"/>
     <ProjectReference Include="..\CalamityModMusic\CalamityModMusic.csproj"/>
   </ItemGroup>
 
