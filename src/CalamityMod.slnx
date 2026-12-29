@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CalamityMod/CalamityMod.csproj" />
+  <Project Path="CalamityModMusic/CalamityModMusic.csproj" />
+</Solution>
