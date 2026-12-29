@@ -1,8 +1,12 @@
 <Project Sdk="Tomat.Terraria.ModLoader.Sdk">
-  
+
   <ItemGroup>
     <Publicize Include="FNA;ReLogic" IncludeCompilerGeneratedMembers="false" IncludeVirtualMembers="false"/>
     <DoNotPublicize Include="tModLoader:Terraria.Tile"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CalamityModMusic\CalamityModMusic.csproj"/>
   </ItemGroup>
 
 </Project>
