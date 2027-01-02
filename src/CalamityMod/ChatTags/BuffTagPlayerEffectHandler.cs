@@ -4,6 +4,7 @@ using ReLogic.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI.Chat;
 
@@ -11,11 +12,13 @@ namespace CalamityMod.ChatTags
 {
     public sealed class BuffTagPlayerEffectHandler : AbstractTagHandler<BuffTagPlayerEffectHandler>
     {
-        public sealed class Snippet(int buffId) : TextSnippet
+        public sealed class Snippet(string text, int buffId) : TextSnippet
         {
             private const float IconSize = 26f;
 
             public int BuffId => buffId;
+
+            public bool DrawSpace = true;
 
             public bool DrawIcon => true;
 
@@ -44,8 +47,11 @@ namespace CalamityMod.ChatTags
                         position.X += IconSize;
                     }
 
+                    if ((Language.ActiveCulture.Name == "zh-Hans") || !DrawIcon)
+                        DrawSpace = false;
+
                     var buffColor = CalamityUtils.GetDebuffTooltipNameColor(buffId);
-                    var name = $"{(DrawIcon ? " " : "")}{Lang.GetBuffName(buffId)}";
+                    var name = $"{(DrawSpace ? " " : "")}{((text == "buff") ? Lang.GetBuffName(buffId) : text)}";
                     ChatManager.DrawColorCodedStringWithShadow(spriteBatch, FontAssets.MouseText.Value, name, position, buffColor, 0f, Vector2.Zero, new Vector2(scale));
                 }
                 return true;
@@ -63,14 +69,14 @@ namespace CalamityMod.ChatTags
 
         public override TextSnippet Parse(string text, Color baseColor = new(), string options = null)
         {
-            if (int.TryParse(text, out int buffId) && buffId >= 0 && buffId < BuffLoader.BuffCount)
+            if (int.TryParse(options, out int buffId) && buffId >= 0 && buffId < BuffLoader.BuffCount)
             {
-                return new Snippet(buffId);
+                return new Snippet(text, buffId);
             }
 
-            if (BuffID.Search.TryGetId(text, out buffId))
+            if (BuffID.Search.TryGetId(options, out buffId))
             {
-                return new Snippet(buffId);
+                return new Snippet(text, buffId);
             }
 
             return new TextSnippet(text);

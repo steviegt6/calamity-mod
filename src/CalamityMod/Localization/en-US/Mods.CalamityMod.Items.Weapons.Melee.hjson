@@ -114,12 +114,12 @@ ArkoftheElements: {
 
 AstralPike: {
 	DisplayName: Astral Pike
-	Tooltip: Summons astral star swarms on hit that spread the [cbuff:CalamityMod/AstralInfectionDebuff]
+	Tooltip: Summons astral star swarms on hit that spread the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 }
 
 AstralScythe: {
 	DisplayName: Astral Scythe
-	Tooltip: Shoots a scythe ring that accelerates over time and spreads the [cbuff:CalamityMod/AstralInfectionDebuff]
+	Tooltip: Shoots a scythe ring that accelerates over time and spreads the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 }
 
 Ataraxia: {
@@ -201,7 +201,7 @@ BotanicPiercer: {
 
 Brimlance: {
 	DisplayName: Brimlance
-	Tooltip: Creates an explosion of [cbuff:CalamityMod/BrimstoneFlames] on enemy hits
+	Tooltip: Creates an explosion of [cbuff/CalamityMod/BrimstoneFlames:buff] on enemy hits
 }
 
 Brimlash: {
@@ -213,7 +213,7 @@ BrimstoneSword: {
 	DisplayName: Brimstone Sword
 	Tooltip:
 		'''
-		Summons geysers of [cbuff:CalamityMod/BrimstoneFlames] on hit
+		Summons geysers of [cbuff/CalamityMod/BrimstoneFlames:buff] on hit
 		Press <right> to throw the sword like a javelin that explodes on hit
 		'''
 }
@@ -273,7 +273,7 @@ ClamCrusher: {
 	DisplayName: Clam Crusher
 	Tooltip:
 		'''
-		Launches a huge clam that inflicts [cbuff:CalamityMod/Eutrophication], stunning enemies for a short amount of time
+		Launches a huge clam that inflicts [cbuff/CalamityMod/Eutrophication:buff], stunning enemies for a short amount of time
 		Starts being affected by gravity and does much more damage after being airborne for a while
 		'''
 }
@@ -287,8 +287,8 @@ CosmicDischarge: {
 	DisplayName: Cosmic Discharge
 	Tooltip:
 		'''
-		Striking an enemy with the whip causes glacial explosions that grant the player the [cbuffplr:CalamityMod/CosmicFreeze] buff
-		[cbuffplr:CalamityMod/CosmicFreeze] gives the player +2 HP/s life regen while standing still and freezes enemies near the player
+		Striking an enemy with the whip causes glacial explosions that grant the player the [cbuffplr/CalamityMod/CosmicFreeze:buff] buff
+		[cbuffplr/CalamityMod/CosmicFreeze:buff] gives the player +2 HP/s life regen while standing still and freezes enemies near the player
 		'''
 }
 
@@ -309,7 +309,7 @@ CrescentMoon: {
 		Throws a lunar flail that releases homing moons at the apex of its path
 		Holding <left> spins the flail around you, generating Starbursts
 		With 20 Starbursts, hold <left> again after throwing the flail to cause it to explode
-		Instead of releasing moons, this explosion summons Scorpius to do immense damage and inflict [cbuff:CalamityMod/Voidfrost]
+		Instead of releasing moons, this explosion summons Scorpius to do immense damage and inflict [cbuff/CalamityMod/Voidfrost:buff]
 		'Lunacy derived from genius'
 		'''
 }
@@ -391,7 +391,7 @@ DragonPow: {
 	DisplayName: Dragon Pow
 	Tooltip:
 		'''
-		Fires a dragon head that releases [cbuff:CalamityMod/Dragonfire] sparks
+		Fires a dragon head that releases [cbuff/CalamityMod/Dragonfire:buff] sparks
 		Summons a barrage of petals and waterfalls on enemy hits
 		'''
 }
@@ -400,7 +400,7 @@ DragonRage: {
 	DisplayName: Dragon Rage
 	Tooltip:
 		'''
-		Twirls a baton that causes explosions of [cbuff:CalamityMod/Dragonfire] on enemy hits
+		Twirls a baton that causes explosions of [cbuff/CalamityMod/Dragonfire:buff] on enemy hits
 		Once every two seconds, hits summon a ring of fireballs that target the enemy with the most health
 		'''
 }
@@ -452,8 +452,8 @@ EvilSmasher: {
 		'''
 		Channels a powerful hammer strike with the capability to crush all evil
 		Striking a tile with the hammer strike will cause an explosion and push you back
-		Striking enemies inflicts [cbuff:CalamityMod/SmashedEvil] on both the user and target
-		Charging strikes increases damage, explosion radius, and [cbuffplr:CalamityMod/SmashedEvil] duration
+		Striking enemies inflicts [cbuff/CalamityMod/SmashedEvil:buff] on both the user and target
+		Charging strikes increases damage, explosion radius, and [cbuffplr/CalamityMod/SmashedEvil:buff] duration
 		'EViL! sMaSH eVIl! SmAsh... ER!'
 		'''
 	//All damage and kill dialogue has the capitalization randomized when said
@@ -494,7 +494,7 @@ Exoblade: {
 		Enemy hits from the blade during the dash result in massive damage and a rebound
 		Press <left> immediately after a rebound to perform a powerful slash
 		Powerful slashes are larger, heal you, and create a large explosion
-		Struck enemies are torn apart by [cbuff:CalamityMod/MiracleBlight]
+		Struck enemies are torn apart by [cbuff/CalamityMod/MiracleBlight:buff]
 		'''
 }
 
@@ -623,7 +623,7 @@ GalileoGladius: {
 	Tooltip:
 		'''
 		Rapidly stabs in front of the player, generating Starbursts on hit
-		<right> to throw the gladius on a constellation chain, impaling foes and inflicting [cbuff:CalamityMod/Voidfrost]
+		<right> to throw the gladius on a constellation chain, impaling foes and inflicting [cbuff/CalamityMod/Voidfrost:buff]
 		When the blade is impaled, use <left> or <right> to free it
 		<left> pulls it free and deals high damage, consuming 10 Starbursts
 		<right> pulls youself to the blade, allowing you to jump off the foe
@@ -634,7 +634,7 @@ GalileoGladius: {
 
 GeliticBlade: {
 	DisplayName: Gelitic Blade
-	Tooltip: Fires a fast gel wave that speeds up on enemy hits and covers them with [cbuff:Slimed]
+	Tooltip: Fires a fast gel wave that speeds up on enemy hits and covers them with [cbuff/Slimed:buff]
 }
 
 GildedProboscis: {
@@ -770,7 +770,7 @@ Lacerator: {
 		Striking enemies conjures a bloody saw to shred them
 		The saw does more damage the more often the yoyo hits, and fades away when not striking enemies
 		Enemies touching the edge of the sawblade get blood orbs torn out of them
-		Picking up these blood orbs reduces the duration of [cbuffplr:PotionSickness]
+		Picking up these blood orbs reduces the duration of [cbuffplr/PotionSickness:buff]
 		The direction of the saw's spin depends on which direction you originally threw the yoyo[GFB]
 		'''
 	GFBFlavor: "[c/ff0a0a:May be a viable weapon against DoG...]"
@@ -889,7 +889,7 @@ Murasama: {
 
 MycelialClaws: {
 	DisplayName: Mycelial Claws
-	Tooltip: Grants the [cbuffplr:CalamityMod/Mushy] buff for 6 seconds on enemy hits
+	Tooltip: Grants the [cbuffplr/CalamityMod/Mushy:buff] buff for 6 seconds on enemy hits
 }
 
 Nadir: {
@@ -903,7 +903,7 @@ Nadir: {
 
 Nebulash: {
 	DisplayName: Nebulash
-	Tooltip: Fires a whip sword that emits particle explosions on hit and spreads the [cbuff:CalamityMod/AstralInfectionDebuff]
+	Tooltip: Fires a whip sword that emits particle explosions on hit and spreads the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 }
 
 NeptunesBounty: {
@@ -988,9 +988,9 @@ Pandemic: {
 	Tooltip:
 		'''
 		{$Common.YoyoStats}
-		Each unique enemy struck that is infected with [cbuff:CalamityMod/Plague] increases the yoyo's size, power, and airtime
-		Refreshes [cbuff:CalamityMod/Plague] duration if a target is already infected
-		Counterweights inflict [cbuff:CalamityMod/Plague] and move twice as fast
+		Each unique enemy struck that is infected with [cbuff/CalamityMod/Plague:buff] increases the yoyo's size, power, and airtime
+		Refreshes [cbuff/CalamityMod/Plague:buff] duration if a target is already infected
+		Counterweights inflict [cbuff/CalamityMod/Plague:buff] and move twice as fast
 		'''
 }
 
@@ -1061,7 +1061,7 @@ RemsRevenge: {
 	DisplayName: Rem's Revenge
 	Tooltip:
 		'''
-		Summons blood explosions and inflicts [cbuff:CalamityMod/WitherDebuff] on hit
+		Summons blood explosions and inflicts [cbuff/CalamityMod/WitherDebuff:buff] on hit
 		'A deadly morning star befitting its demonic owner'
 		'''
 }
@@ -1169,7 +1169,7 @@ SolsticeClaymore: {
 	Tooltip:
 		'''
 		Changes projectile color based on the time of year
-		Inflicts [cbuff:CalamityMod/Daybroken] during the day and [cbuff:CalamityMod/Nightwither] during the night
+		Inflicts [cbuff/CalamityMod/Daybroken:buff] during the day and [cbuff/CalamityMod/Nightwither:buff] during the night
 		'''
 }
 
@@ -1278,7 +1278,7 @@ Swordsplosion: {
 
 TaintedBlade: {
 	DisplayName: Tainted Blade
-	Tooltip: Inflicts [cbuff:Poisoned] on enemy hits
+	Tooltip: Inflicts [cbuff/Poisoned:buff] on enemy hits
 }
 
 TeardropCleaver: {
@@ -1320,7 +1320,7 @@ TheBurningSky: {
 	DisplayName: The Burning Sky
 	Tooltip:
 		'''
-		Rains down a stream of [cbuff:CalamityMod/Dragonfire] at the cursor
+		Rains down a stream of [cbuff/CalamityMod/Dragonfire:buff] at the cursor
 		'Hold the blade to the sky, and witness Armageddon'
 		'''
 }
@@ -1362,7 +1362,7 @@ TheMicrowave: {
 	Tooltip:
 		'''
 		{$Common.YoyoStatsInfinite}
-		Fries nearby enemies with radiation and spreads the [cbuff:CalamityMod/AstralInfectionDebuff]
+		Fries nearby enemies with radiation and spreads the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		'Cooking, Astral Infection style'
 		'''
 }
@@ -1373,7 +1373,7 @@ TheMutilator: {
 		'''
 		Striking enemies empowers The Mutilator, increasing its damage
 		At full charge, striking enemies causes a blood orb explosion
-		Picking up these blood orbs reduces the duration of [cbuffplr:PotionSickness]
+		Picking up these blood orbs reduces the duration of [cbuffplr/PotionSickness:buff]
 		'''
 }
 
@@ -1462,7 +1462,7 @@ TrueCausticEdge: {
 	Tooltip:
 		'''
 		Fires a bouncing caustic beam
-		Inflicts [cbuff:Venom] and slows down on enemy hits
+		Inflicts [cbuff/Venom:buff] and slows down on enemy hits
 		'''
 }
 
@@ -1526,13 +1526,13 @@ Violence: {
 		'''
 		A demonic pitchfork, cursed to cause endless bloodshed
 		<left> commands the trident to follow your cursor and shred enemies with devastating speed
-		<right> throws the trident, violently tearing through enemies with immense power and inflicting [cbuff:CalamityMod/VulnerabilityHex]
+		<right> throws the trident, violently tearing through enemies with immense power and inflicting [cbuff/CalamityMod/VulnerabilityHex:buff]
 		'''
 }
 
 Virulence: {
 	DisplayName: Virulence
-	Tooltip: Fires a [cbuff:CalamityMod/Plague] cloud
+	Tooltip: Fires a [cbuff/CalamityMod/Plague:buff] cloud
 }
 
 VoidEdge: {

@@ -38,7 +38,7 @@ BloodRune: {
 
 BubonicRound: {
 	DisplayName: Bubonic Round
-	Tooltip: Spreads the [cbuff:CalamityMod/Plague] on hit and ignores 10% of enemy defense
+	Tooltip: Spreads the [cbuff/CalamityMod/Plague:buff] on hit and ignores 10% of enemy defense
 }
 
 CinderArrow: {

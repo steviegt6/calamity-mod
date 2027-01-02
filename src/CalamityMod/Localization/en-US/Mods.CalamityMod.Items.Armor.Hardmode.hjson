@@ -14,7 +14,7 @@ AstralHelm: {
 		'''
 		{$CommonItemTooltip.PercentIncreasedDamage} and {$CommonItemTooltip.PercentIncreasedCritChance@1}
 		Detects nearby creatures, enemy projectiles, danger sources, and treasure
-		[c/aaaaaa:Shift-<right> in your inventory to toggle the] [cbuffplr:CalamityMod/Omniscience] [c/aaaaaa:effect]
+		[c/aaaaaa:Shift-<right> in your inventory to toggle the] [cbuffplr/CalamityMod/Omniscience:buff] [c/aaaaaa:effect]
 		'''
 	SetBonus:
 		'''
@@ -49,7 +49,7 @@ BrimflameCowl: {
 		'''
 		{$CommonItemTooltip.IncreasesMaxManaBy} and {$CommonItemTooltip.PercentReducedManaCost@1}
 		{$CommonItemTooltip.PercentIncreasedMagicDamageCritChance@2}
-		Immunity to [cbuffplr:OnFire], [cbuffplr:CalamityMod/BrimstoneFlames] and [cbuffplr:Frostburn]
+		Immunity to [cbuffplr/OnFire:buff], [cbuffplr/CalamityMod/BrimstoneFlames:buff] and [cbuffplr/Frostburn:buff]
 		'''
 	SetBonus:
 		'''
@@ -201,7 +201,7 @@ HydrothermicArmor: {
 	Tooltip:
 		'''
 		{$CommonItemTooltip.PercentIncreasedDamage}
-		Grants immunity to lava and [cbuffplr:OnFire]
+		Grants immunity to lava and [cbuffplr/OnFire:buff]
 		'''
 	CommonSetBonus:
 		'''
@@ -350,7 +350,7 @@ MolluskShellmet: {
 	SetBonus:
 		'''
 		{0}% increased damage reduction
-		Two shellfishes aid you in combat, inflicting [cbuff:CalamityMod/ShellfishClaps]
+		Two shellfishes aid you in combat, inflicting [cbuff/CalamityMod/ShellfishClaps:buff]
 		'''
 }
 
@@ -369,7 +369,7 @@ PlaguebringerCarapace: {
 		'''
 		{$CommonItemTooltip.IncreasesMaxMinionsBy}
 		{$CommonItemTooltip.PercentIncreasedSummonDamage@1}
-		Grants immunity to [cbuffplr:CalamityMod/Plague]
+		Grants immunity to [cbuffplr/CalamityMod/Plague:buff]
 		'''
 }
 
@@ -394,7 +394,7 @@ PlaguebringerVisor: {
 		'''
 		Grants a plague dash which can slam through enemies without taking damage
 		Summons a lil' plaguebringer which swarms your foes with little bees
-		Friendly bees inflict [cbuff:CalamityMod/Plague]
+		Friendly bees inflict [cbuff/CalamityMod/Plague:buff]
 		'''
 }
 
@@ -429,7 +429,7 @@ PlagueReaperVest: {
 	Tooltip:
 		'''
 		{$CommonItemTooltip.PercentIncreasedRangedDamage}
-		Grants immunity to [cbuffplr:CalamityMod/Plague]
+		Grants immunity to [cbuffplr/CalamityMod/Plague:buff]
 		'''
 }
 
@@ -476,7 +476,7 @@ ReaverHeadTank: {
 		{$Common.AggroBoost}
 		Reduces the life regen lost from damage over time debuffs by {0}%
 		{1}% decreased movement speed and flight time
-		Grants [cbuffplr:CalamityMod/ReaverRage] for {2} {^2:second;seconds} after taking damage
+		Grants [cbuffplr/CalamityMod/ReaverRage:buff] for {2} {^2:second;seconds} after taking damage
 		'''
 }
 
@@ -500,7 +500,7 @@ TitanHeartMask: {
 	Tooltip:
 		'''
 		{$Common.RogueDamage} and {$Common.RogueVelocity@1}
-		Rogue weapons inflict [cbuff:CalamityMod/AstralInfectionDebuff]
+		Rogue weapons inflict [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		'''
 	SetBonus:
 		'''

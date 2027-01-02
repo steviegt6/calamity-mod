@@ -336,7 +336,7 @@ EmpyreanMask: {
 		'''
 		{$Common.RogueStealth}
 		Rogue projectiles have special effects on enemy hits
-		Imbued with [cbuffplr:CalamityMod/EmpyreanWrath] when you are damaged or while below {1}% life
+		Imbued with [cbuffplr/CalamityMod/EmpyreanWrath:buff] when you are damaged or while below {1}% life
 		'''
 }
 
@@ -498,7 +498,7 @@ OmegaBlueChestplate: {
 		'''
 		{$CommonItemTooltip.PercentIncreasedDamage} and {$CommonItemTooltip.PercentIncreasedCritChance@1}
 		{$CommonItemTooltip.PercentChanceToSaveAmmo@2}
-		Your attacks inflict [cbuff:CalamityMod/HadopelagicPressure]
+		Your attacks inflict [cbuff/CalamityMod/HadopelagicPressure:buff]
 		No positive life regen
 		'''
 }
@@ -667,7 +667,7 @@ TarragonHeadMelee: {
 		'''
 	SetBonusEffect:
 		'''
-		Taking damage gives [cbuffplr:CalamityMod/TarraLifeRegen], which grants +{0} HP/s life regen
+		Taking damage gives [cbuffplr/CalamityMod/TarraLifeRegen:buff], which grants +{0} HP/s life regen
 		{1} to cloak yourself in life energy that heavily reduces enemy contact damage for {2} seconds
 		This has a {3} second cooldown
 		{$TarragonBreastplate.CommonSetBonus}

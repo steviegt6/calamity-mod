@@ -387,9 +387,9 @@ namespace CalamityMod.Items
 
                     string extraLoc = GetTextValue(buffInfo.Value == 1 ? "Buffs.OnPlayer" : "Buffs.OnEnemy");
                     if (!string.IsNullOrWhiteSpace(text))
-                        tooltips.Insert(++lastTooltipIndex, new TooltipLine(Mod, "CalamityMod:AltExpandTooltip" + buffInfo.Key, $"[cbuff:{buffInfo.Key}] {extraLoc}\n{text}"));
+                        tooltips.Insert(++lastTooltipIndex, new TooltipLine(Mod, "CalamityMod:AltExpandTooltip" + buffInfo.Key, $"[cbuff/{buffInfo.Key}:buff] {extraLoc}\n{text}"));
                     if (buffInfo.Value == 2 && !string.IsNullOrWhiteSpace(secondText))
-                        tooltips.Insert(++lastTooltipIndex, new TooltipLine(Mod, "CalamityMod:AltExpandTooltip" + buffInfo.Key, $"[cbuff:{buffInfo.Key}] {GetTextValue("Buffs.OnPlayer")}\n{secondText}"));
+                        tooltips.Insert(++lastTooltipIndex, new TooltipLine(Mod, "CalamityMod:AltExpandTooltip" + buffInfo.Key, $"[cbuff/{buffInfo.Key}:buff] {GetTextValue("Buffs.OnPlayer")}\n{secondText}"));
                 }
 
                 if (showTheTip)

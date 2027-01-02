@@ -33,7 +33,7 @@ AngelicShotgun: {
 	DisplayName: Angelic Shotgun
 	Tooltip:
 		'''
-		Each shot casts a radiant beam of [cbuff:CalamityMod/HolyFlames] from the sky
+		Each shot casts a radiant beam of [cbuff/CalamityMod/HolyFlames:buff] from the sky
 		Musket balls convert into hallow-point rounds which also empower the beam
 		'Fighting 'til the war's won'
 		'''
@@ -45,8 +45,8 @@ Animosity: {
 	Tooltip: "[GFB]"
 	TooltipNormal:
 		'''
-		Fires a shotgun blast with a tight spread which is imbued with [cbuff:CalamityMod/BrimstoneFlames]
-		Press <right> to fire a powerful brimstone round that causes enemies to become [cbuff:CalamityMod/MarkedforDeath]
+		Fires a shotgun blast with a tight spread which is imbued with [cbuff/CalamityMod/BrimstoneFlames:buff]
+		Press <right> to fire a powerful brimstone round that causes enemies to become [cbuff/CalamityMod/MarkedforDeath:buff]
 		'''
 	TooltipGFB:
 		'''
@@ -60,7 +60,7 @@ AntiMaterielRifle: {
 	DisplayName: Anti-materiel Rifle
 	Tooltip:
 		'''
-		Converts musket balls into .50 caliber sniper rounds that rip apart enemy defense and cause enemies to become [cbuff:CalamityMod/MarkedforDeath]
+		Converts musket balls into .50 caliber sniper rounds that rip apart enemy defense and cause enemies to become [cbuff/CalamityMod/MarkedforDeath:buff]
 		Unleashes a second swarm of bullets on hit, with additional bullets on critical strikes
 		'''
 }
@@ -103,7 +103,7 @@ Arietes41: {
 	DisplayName: Arietes 41
 	Tooltip:
 		'''
-		Alternates between firing bullets imbued with lifesteal and [cbuff:Electrified]
+		Alternates between firing bullets imbued with lifesteal and [cbuff/Electrified:buff]
 		Electric imbued bullets create a small shockblast on impact, dealing additional damage to the enemy they hit
 		'''
 }
@@ -114,13 +114,13 @@ ArterialAssault: {
 		'''
 		Fires a group of 5 homing blood arrows
 		These blood arrows burst into blood orbs upon striking an enemy
-		Picking up these blood orbs reduces the duration of [cbuffplr:PotionSickness]
+		Picking up these blood orbs reduces the duration of [cbuffplr/PotionSickness:buff]
 		'''
 }
 
 AstralBlaster: {
 	DisplayName: Astral Blaster
-	Tooltip: Converts musket balls into homing astral rounds that spread the [cbuff:CalamityMod/AstralInfectionDebuff]
+	Tooltip: Converts musket balls into homing astral rounds that spread the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 }
 
 AstrealDefeat: {
@@ -132,7 +132,7 @@ Auralis: {
 	DisplayName: Auralis
 	Tooltip:
 		'''
-		Fires a high speed glowing bullet that causes enemies to become [cbuff:CalamityMod/MarkedforDeath]
+		Fires a high speed glowing bullet that causes enemies to become [cbuff/CalamityMod/MarkedforDeath:buff]
 		Press <right> to zoom out
 		Standing still provides increasing damage bonuses up to 25%
 		Standing still for 5 or more seconds while using the scope ability will summon an aurora
@@ -145,7 +145,7 @@ AuroraBlazer: {
 	DisplayName: Aurora Blazer
 	Tooltip:
 		'''
-		Spews a nebula stream which forms a star shaped pattern and spreads the [cbuff:CalamityMod/AstralInfectionDebuff]
+		Spews a nebula stream which forms a star shaped pattern and spreads the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		Uses gel for ammo
 		'''
 }
@@ -176,7 +176,7 @@ BlightSpewer: {
 	DisplayName: Blight Spewer
 	Tooltip:
 		'''
-		Fires clouds of [cbuff:CalamityMod/Plague] nanomachines that stick to tiles
+		Fires clouds of [cbuff/CalamityMod/Plague:buff] nanomachines that stick to tiles
 		Nanomachines aggressively lock onto nearby enemies
 		{$CommonItemTooltip.PercentChanceToSaveAmmo}
 		'''
@@ -196,7 +196,7 @@ BloodBoiler: {
 	Tooltip:
 		'''
 		Fires twin streams of bloodfire that returns to you
-		Returning bloodfire reduces [cbuffplr:PotionSickness] if it struck an enemy
+		Returning bloodfire reduces [cbuffplr/PotionSickness:buff] if it struck an enemy
 		Uses your health as ammo
 		20% chance to save health
 		'''
@@ -249,7 +249,7 @@ Buzzkill: {
 
 ChickenCannon: {
 	DisplayName: Chicken Cannon
-	Tooltip: Fires chicken flares which create enormous [cbuff:CalamityMod/Dragonfire] explosions
+	Tooltip: Fires chicken flares which create enormous [cbuff/CalamityMod/Dragonfire:buff] explosions
 }
 
 ChromaticEruption: {
@@ -275,7 +275,7 @@ CleansingBlaze: {
 	DisplayName: Cleansing Blaze
 	Tooltip:
 		'''
-		Unleashes a torrent of [cbuff:CalamityMod/GodSlayerInferno] which can pass through tiles
+		Unleashes a torrent of [cbuff/CalamityMod/GodSlayerInferno:buff] which can pass through tiles
 		Uses gel for ammo
 		'''
 }
@@ -392,9 +392,9 @@ DragonsBreath: {
 	DisplayName: Dragon's Breath
 	Tooltip:
 		'''
-		Fires intense blasts of [cbuff:CalamityMod/Dragonfire] at an accelerating pace
+		Fires intense blasts of [cbuff/CalamityMod/Dragonfire:buff] at an accelerating pace
 		Upon firing for long enough, you will begin using a cartridge of energy
-		While using a cartridge you will shoot a draconic beam of pure [cbuff:CalamityMod/Dragonfire] that doesn't consume ammo
+		While using a cartridge you will shoot a draconic beam of pure [cbuff/CalamityMod/Dragonfire:buff] that doesn't consume ammo
 		Once a cartridge has been ejected you will return to the original fire rate
 		{$CommonItemTooltip.PercentChanceToSaveAmmo}
 		'''
@@ -404,7 +404,7 @@ Drataliornus: {
 	DisplayName: Drataliornus
 	Tooltip:
 		'''
-		Fires an escalating stream of [cbuff:CalamityMod/Dragonfire] arrows
+		Fires an escalating stream of [cbuff/CalamityMod/Dragonfire:buff] arrows
 		Fireballs rain meteors, leave dragon dust trails, and launch additional bolts at max speed
 		Taking damage while firing the stream will interrupt it and reduce your wing flight time
 		Press <right> to fire two devastating barrages of five empowered fireballs
@@ -443,7 +443,7 @@ FirestormCannon: {
 	Tooltip:
 		'''
 		Fires a rapid barrage of flares that builds up a searing heat in the weapon
-		Firing for too long overheats the weapon, leaving it unusable for a short period and setting you [cbuffplr:OnFire]
+		Firing for too long overheats the weapon, leaving it unusable for a short period and setting you [cbuffplr/OnFire:buff]
 		Press <right> to put away the weapon, which preserves its heat
 		{$CommonItemTooltip.PercentChanceToSaveAmmo}
 		'What could go wrong?'
@@ -545,7 +545,7 @@ HalleysInferno: {
 	Tooltip:
 		'''
 		Fires a burst of intensely concentrated lunar fire jets
-		<right> to rapid-fire Starbursts that inflict [cbuff:CalamityMod/Voidfrost]
+		<right> to rapid-fire Starbursts that inflict [cbuff/CalamityMod/Voidfrost:buff]
 		Generates Starbursts when hitting enemies, depending on your accuracy
 		Press [KEY] to toggle long-range scope mode
 		Uses gel for ammo
@@ -562,7 +562,7 @@ HavocsBreath: {
 	DisplayName: Havoc's Breath
 	Tooltip:
 		'''
-		Projects cone-shaped blasts of scorching [cbuff:CalamityMod/BrimstoneFlames]
+		Projects cone-shaped blasts of scorching [cbuff/CalamityMod/BrimstoneFlames:buff]
 		Uses gel for ammo
 		'''
 }
@@ -574,7 +574,7 @@ HeavenlyGale: {
 		Fires a rapid stream of supercharged exo-crystals
 		Holding the bow and waiting for some time before firing causes the crystals to become more powerful
 		If the crystals are sufficiently powerful enough they will summon torrents of exo-lightning above whatever target they hit
-		Enemies struck with Exo-lightning are atomized by [cbuff:CalamityMod/MiracleBlight]
+		Enemies struck with Exo-lightning are atomized by [cbuff/CalamityMod/MiracleBlight:buff]
 		'''
 }
 
@@ -612,7 +612,7 @@ Hydra: {
 	DisplayName: Hydra
 	Tooltip:
 		'''
-		Fires a spread of 3 blood globs imbued with [cbuff:Venom]
+		Fires a spread of 3 blood globs imbued with [cbuff/Venom:buff]
 		Grows a gun-head every 3 seconds, up to a maximum of 3 heads
 		Press <left> to command any existing heads to fire
 		Press <right> to launch the heads for powerful explosive damage
@@ -642,7 +642,7 @@ Kingsbane: {
 		'''
 		After revving up, rapidly fire bullets
 		When you stop firing you will release a barrage of auric bullets
-		Auric bullets aggressively home in on enemies, ignore 50 points of defense, and inflict [cbuff:CalamityMod/AuricRebuke]
+		Auric bullets aggressively home in on enemies, ignore 50 points of defense, and inflict [cbuff/CalamityMod/AuricRebuke:buff]
 		Constantly consumes ammo while in use
 		{$CommonItemTooltip.PercentChanceToSaveAmmo}
 		'''
@@ -693,7 +693,7 @@ MagnomalyCannon: {
 	DisplayName: Magnomaly Cannon
 	Tooltip:
 		'''
-		Launches a powerful exo rocket to nuke anything and everything with [cbuff:CalamityMod/MiracleBlight]
+		Launches a powerful exo rocket to nuke anything and everything with [cbuff/CalamityMod/MiracleBlight:buff]
 		Rockets are surrounded by an invisible damaging aura and split into damaging beams on hit
 		{$CommonItemTooltip.PercentChanceToSaveAmmo}
 		'''
@@ -704,7 +704,7 @@ Malevolence: {
 	Tooltip:
 		'''
 		Fires two arrows at once
-		Converts wooden arrows into [cbuff:CalamityMod/Plague] arrows that explode into bees
+		Converts wooden arrows into [cbuff/CalamityMod/Plague:buff] arrows that explode into bees
 		'''
 }
 
@@ -780,7 +780,7 @@ Monsoon: {
 
 Needler: {
 	DisplayName: Needler
-	Tooltip: Converts musket balls into [cbuff:Venom] infused needles that stick to enemies and explode
+	Tooltip: Converts musket balls into [cbuff/Venom:buff] infused needles that stick to enemies and explode
 }
 
 NettlevineGreatbow: {
@@ -875,7 +875,7 @@ OpalStriker: {
 	Tooltip:
 		'''
 		Fires a chargeable heated energy bolt that pierces
-		Fully charged shots deal extra damage, move faster and inflict [cbuff:OnFire3]
+		Fully charged shots deal extra damage, move faster and inflict [cbuff/OnFire3:buff]
 		'''
 }
 
@@ -913,14 +913,14 @@ PearlGod: {
 
 PestilentDefiler: {
 	DisplayName: Pestilent Defiler
-	Tooltip: Converts musket balls into [cbuff:CalamityMod/Plague] rounds that explode and split apart on hit
+	Tooltip: Converts musket balls into [cbuff/CalamityMod/Plague:buff] rounds that explode and split apart on hit
 }
 
 Photoviscerator: {
 	DisplayName: Photoviscerator
 	Tooltip:
 		'''
-		Emits a continuous beam of [cbuff:CalamityMod/MiracleBlight] that disintegrates everything
+		Emits a continuous beam of [cbuff/CalamityMod/MiracleBlight:buff] that disintegrates everything
 		Press <right> to fire homing exo flares which stick to and incinerate enemies
 		Uses gel for ammo
 		The beam has a {0}% chance to save ammo
@@ -931,9 +931,9 @@ PlagueTaintedSMG: {
 	DisplayName: Plague Tainted SMG
 	Tooltip:
 		'''
-		Shoots [cbuff:CalamityMod/Plague] bullets that spawn drones on critical hits
+		Shoots [cbuff/CalamityMod/Plague:buff] bullets that spawn drones on critical hits
 		Bullets deal more damage and knockback the closer the enemy is
-		Drones have a much higher crit chance upon hitting an enemy inflicted with [cbuff:CalamityMod/Plague]
+		Drones have a much higher crit chance upon hitting an enemy inflicted with [cbuff/CalamityMod/Plague:buff]
 		Press <right> to fire a drone swarm
 		'''
 }
@@ -972,7 +972,7 @@ PridefulHuntersPlanarRipper: {
 	Tooltip:
 		'''
 		Every fourth shot deals 135% damage
-		Converts musket balls into [cbuff:Electrified] lightning bolts
+		Converts musket balls into [cbuff/Electrified:buff] lightning bolts
 		Lightning bolts travel extremely fast and explode on enemy kills
 		Lightning bolt crits grant a stacking speed boost to the player
 		This stacks up to 20 percent bonus movement speed and acceleration
@@ -985,7 +985,7 @@ PristineFury: {
 	DisplayName: Pristine Fury
 	Tooltip:
 		'''
-		Fires an intense helix of [cbuff:CalamityMod/HolyFlames] that burst into a column of smoke
+		Fires an intense helix of [cbuff/CalamityMod/HolyFlames:buff] that burst into a column of smoke
 		<right> to disperse a limited supply of flammable crystalline powder that restores over time
 		Powder can be ignited, causing it to explode for extra damage
 		Both helix flames and other nearby explosions can ignite the powder
@@ -1109,7 +1109,7 @@ SepticSkewer: {
 	Tooltip:
 		'''
 		Launches a vile chained harpoon infested with toxins
-		Harpoons stick into enemies and inflict [cbuff:CalamityMod/SulphuricPoisoning] for a long time
+		Harpoons stick into enemies and inflict [cbuff/CalamityMod/SulphuricPoisoning:buff] for a long time
 		After being impaled for one second, harpoons rip themselves back out and spray damaging gores
 		Press <right> to manually rip out all harpoons, dealing bonus damage
 		Enemies close to death are dragged back with returning harpoons and executed when they reach you
@@ -1121,7 +1121,7 @@ Shadethrower: {
 	DisplayName: Shadethrower
 	Tooltip:
 		'''
-		Spits clouds of shade which afflict enemies with [cbuff:CalamityMod/BrainRot]
+		Spits clouds of shade which afflict enemies with [cbuff/CalamityMod/BrainRot:buff]
 		Uses gel for ammo
 		'''
 }
@@ -1154,14 +1154,14 @@ SlagfireDouser: {
 	Tooltip:
 		'''
 		Sprays bursts of molten pollen
-		Molten pollen ignores 10 points of enemy defense and covers your enemies in [cbuff:CalamityMod/SearingLava]
+		Molten pollen ignores 10 points of enemy defense and covers your enemies in [cbuff/CalamityMod/SearingLava:buff]
 		[c/FF9900:Capable of dousing townsfolk in lava too...]
 		'''
 }
 
 SlagMagnum: {
 	DisplayName: Slag Magnum
-	Tooltip: Converts musket balls into fossil shards that inflict [cbuff:CalamityMod/ArmorCrunch] and split into additional shards on impact
+	Tooltip: Converts musket balls into fossil shards that inflict [cbuff/CalamityMod/ArmorCrunch:buff] and split into additional shards on impact
 }
 
 SomaPrime: {
@@ -1169,10 +1169,10 @@ SomaPrime: {
 	Tooltip:
 		'''
 		This weapon can supercrit if its crit chance is over 100%
-		All bullets fired have a 5% chance to inflict [cbuff:CalamityMod/Shred], a stacking bleed debuff
-		Critical strikes deal 3x damage instead of 2x by default and have a 30% chance to inflict [cbuff:CalamityMod/Shred]
-		[cbuff:CalamityMod/Shred] deals 600 DPS per stack and scales with your ranged stats
-		Damage ticks of [cbuff:CalamityMod/Shred] can critically strike for 3x damage and can supercrit
+		All bullets fired have a 5% chance to inflict [cbuff/CalamityMod/Shred:buff], a stacking bleed debuff
+		Critical strikes deal 3x damage instead of 2x by default and have a 30% chance to inflict [cbuff/CalamityMod/Shred:buff]
+		[cbuff/CalamityMod/Shred:buff] deals 600 DPS per stack and scales with your ranged stats
+		Damage ticks of [cbuff/CalamityMod/Shred:buff] can critically strike for 3x damage and can supercrit
 		Replaces musket balls with enhanced High Velocity Bullets
 		{$CommonItemTooltip.PercentChanceToSaveAmmo}
 		'''
@@ -1191,9 +1191,9 @@ SpectralstormCannon: {
 	DisplayName: Spectralstorm Cannon
 	Tooltip:
 		'''
-		Fires a barrage of spectral [cbuff:CalamityMod/Nightwither] flares that builds up a searing heat in the weapon
+		Fires a barrage of spectral [cbuff/CalamityMod/Nightwither:buff] flares that builds up a searing heat in the weapon
 		While cooling down, heat-seeking phantoms are continuously released
-		Firing for too long overheats the weapon, leaving it unusable for a short period and inflicting you with [cbuffplr:CalamityMod/Nightwither]
+		Firing for too long overheats the weapon, leaving it unusable for a short period and inflicting you with [cbuffplr/CalamityMod/Nightwither:buff]
 		However, triggering overheat releases a powerful burst of souls and resets heat
 		Press <right> to put away the weapon, which preserves its heat
 		{$CommonItemTooltip.PercentChanceToSaveAmmo}
@@ -1215,7 +1215,7 @@ SpeedBlaster: {
 
 Spyker: {
 	DisplayName: Spyker
-	Tooltip: Converts musket balls into [cbuff:Venom] infused spikes that stick to enemies, tiles and explode into shrapnel
+	Tooltip: Converts musket balls into [cbuff/Venom:buff] infused spikes that stick to enemies, tiles and explode into shrapnel
 }
 
 Starfleet: {
@@ -1256,7 +1256,7 @@ StarSputter: {
 	DisplayName: Star Sputter
 	Tooltip:
 		'''
-		Fires a chain of comets that spread the [cbuff:CalamityMod/AstralInfectionDebuff]
+		Fires a chain of comets that spread the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		Fires a bigger, more powerful comet every four rounds
 		'Look to the stars for a galaxy far, far away'
 		'''
@@ -1264,7 +1264,7 @@ StarSputter: {
 
 StellarCannon: {
 	DisplayName: Stellar Cannon
-	Tooltip: Launches an explosive astral crystal that spreads the [cbuff:CalamityMod/AstralInfectionDebuff]
+	Tooltip: Launches an explosive astral crystal that spreads the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 }
 
 StormSurge: {
@@ -1352,7 +1352,7 @@ TelluricGlare: {
 
 TheBallista: {
 	DisplayName: The Ballista
-	Tooltip: Converts wooden arrows into greatarrows that cause [cbuff:CalamityMod/ArmorCrunch] and break into shards
+	Tooltip: Converts wooden arrows into greatarrows that cause [cbuff/CalamityMod/ArmorCrunch:buff] and break into shards
 }
 
 TheHive: {
@@ -1361,7 +1361,7 @@ TheHive: {
 		'''
 		Launches a wide spread of 4 missiles that explode on contact with enemies and tiles
 		Charging the launcher decreases the spread and increases the velocity of the missile barrage
-		Fully charging the launcher will cause it to fire a [cbuff:CalamityMod/Plague] nuke to decimate a massive area on impact
+		Fully charging the launcher will cause it to fire a [cbuff/CalamityMod/Plague:buff] nuke to decimate a massive area on impact
 		'''
 }
 
@@ -1433,7 +1433,7 @@ TitaniumRailgun: {
 
 Toxibow: {
 	DisplayName: Toxibow
-	Tooltip: Converts wooden arrows into slow arrows that inflict [cbuff:CalamityMod/Irradiated]
+	Tooltip: Converts wooden arrows into slow arrows that inflict [cbuff/CalamityMod/Irradiated:buff]
 }
 
 TyrannysEnd: {
@@ -1441,7 +1441,7 @@ TyrannysEnd: {
 	Tooltip:
 		'''
 		Converts musket balls into .70 caliber sniper rounds that deal devastating damage
-		Causes enemies to become [cbuff:CalamityMod/MarkedforDeath] and bypasses defense
+		Causes enemies to become [cbuff/CalamityMod/MarkedforDeath:buff] and bypasses defense
 		Critical hits summon a swarm of 6 additional bullets
 		'Pierce the heart of even the most heavily-armored foe'
 		'''

@@ -39,7 +39,7 @@ AuroradicalThrow: {
 		Launches a star that splits after a short period of time
 		Split stars home in on nearby enemies after a few seconds
 		Stealth strikes summon a meteor upon enemy impact
-		Spreads the [cbuff:CalamityMod/AstralInfectionDebuff]
+		Spreads the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		'''
 }
 
@@ -48,7 +48,7 @@ BallisticPoisonBomb: {
 	Tooltip:
 		'''
 		Throws a sticky bomb that explodes into spikes and venomous clouds
-		Stealth strikes erupt into more clouds with a longer lasting [cbuff:Venom]
+		Stealth strikes erupt into more clouds with a longer lasting [cbuff/Venom:buff]
 		'''
 }
 
@@ -79,7 +79,7 @@ BloodsoakedCrasher: {
 		Throws a bloody axe that is affected by gravity and can bounce twice
 		The axe speeds up over time, but will slow down upon hitting an enemy
 		Spews blood orbs upon enemy hits
-		Picking up these blood orbs reduces the duration of [cbuffplr:PotionSickness]
+		Picking up these blood orbs reduces the duration of [cbuffplr/PotionSickness:buff]
 		Stealth strikes spawn homing blood bolts on hit
 		'''
 }
@@ -107,7 +107,7 @@ BurningStrife: {
 	DisplayName: Burning Strife
 	Tooltip:
 		'''
-		Throws an enchanted spiky ball that explodes into [cbuff:CalamityMod/Shadowflame]
+		Throws an enchanted spiky ball that explodes into [cbuff/CalamityMod/Shadowflame:buff]
 		Stealth strikes make the ball erupt into tentacles on hit
 		'Definitely not pocket safe'
 		'''
@@ -129,7 +129,7 @@ Celestus: {
 		'''
 		Throws a high-velocity scythe that splits into multiple phantom scythes on enemy hits
 		Stealth strikes reverse direction and home in on enemies after returning to the player
-		Struck enemies are decimated by [cbuff:CalamityMod/MiracleBlight]
+		Struck enemies are decimated by [cbuff/CalamityMod/MiracleBlight:buff]
 		'''
 }
 
@@ -158,7 +158,7 @@ ContaminatedBile: {
 	DisplayName: Contaminated Bile
 	Tooltip:
 		'''
-		Throws a flask of [cbuff:CalamityMod/Irradiated] bile which shatters and lingers in a cloud
+		Throws a flask of [cbuff/CalamityMod/Irradiated:buff] bile which shatters and lingers in a cloud
 		Stealth strikes cause sulphuric bubbles to quickly rise from the cloud
 		'''
 }
@@ -261,7 +261,7 @@ CursedDagger: {
 	Tooltip:
 		'''
 		Throws a fast cursed dagger and two inaccurate weaker daggers
-		Stealth strikes throw a single dagger that bursts into a [cbuff:CursedInferno] vortex
+		Stealth strikes throw a single dagger that bursts into a [cbuff/CursedInferno:buff] vortex
 		'''
 }
 
@@ -300,7 +300,7 @@ DesecratedWater: {
 	Tooltip:
 		'''
 		Throws an unholy flask of water that explodes into an explosion of evil bubbles
-		Stealth strikes spawn additional bubbles that inflict [cbuff:Ichor] and [cbuff:CursedInferno]
+		Stealth strikes spawn additional bubbles that inflict [cbuff/Ichor:buff] and [cbuff/CursedInferno:buff]
 		'''
 }
 
@@ -400,8 +400,8 @@ EpidemicShredder: {
 	DisplayName: Epidemic Shredder
 	Tooltip:
 		'''
-		Throws an infected boomerang that releases [cbuff:CalamityMod/Plague] seekers when it hits tiles or enemies
-		Stealth strikes cause the boomerang to release [cbuff:CalamityMod/Plague] seekers constantly as it travels
+		Throws an infected boomerang that releases [cbuff/CalamityMod/Plague:buff] seekers when it hits tiles or enemies
+		Stealth strikes cause the boomerang to release [cbuff/CalamityMod/Plague:buff] seekers constantly as it travels
 		Contrary to its name, it will probably cause an epidemic if used incorrectly
 		'''
 }
@@ -410,7 +410,7 @@ Equanimity: {
 	DisplayName: Equanimity
 	Tooltip:
 		'''
-		Throws a boomerang that ricochets between enemies and makes them [cbuff:Confused]
+		Throws a boomerang that ricochets between enemies and makes them [cbuff/Confused:buff]
 		Enemy hits alternate summoning homing light shards or piercing dark shards
 		Stealth strikes cause an alternating explosion of light or dark on every ricochet, empowering the opposite color of shard
 		'''
@@ -499,7 +499,7 @@ GelDart: {
 	DisplayName: Gel Dart
 	Tooltip:
 		'''
-		Throws bouncing gel darts that cover enemies in [cbuff:Slimed]
+		Throws bouncing gel darts that cover enemies in [cbuff/Slimed:buff]
 		Stealth strikes ignore gravity, bounce more vigorously, and constantly leak slime
 		'''
 }
@@ -568,7 +568,7 @@ HardenedHoneycomb: {
 	Tooltip:
 		'''
 		Fires a honeycomb that shatters into fragments
-		Stealth strikes grant the [cbuffplr:Honey] buff on hit and spawn bees
+		Stealth strikes grant the [cbuffplr/Honey:buff] buff on hit and spawn bees
 		'''
 }
 
@@ -577,7 +577,7 @@ HeavenfallenStardisk: {
 	Tooltip:
 		'''
 		Throws a stardisk upwards which then launches itself towards your mouse cursor
-		Explodes into a star of astral bolts which spread the [cbuff:CalamityMod/AstralInfectionDebuff]
+		Explodes into a star of astral bolts which spread the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		Stealth strikes rain astral energy bolts from the sky
 		'''
 }
@@ -613,7 +613,7 @@ IchorSpear: {
 	DisplayName: Ichor Spear
 	Tooltip:
 		'''
-		Throws a high-velocity [cbuff:Ichor] tipped javelin that pierces through enemies
+		Throws a high-velocity [cbuff/Ichor:buff] tipped javelin that pierces through enemies
 		Stealth strikes impale enemies and deal repeated damage
 		'''
 }
@@ -632,7 +632,7 @@ InfestedClawmerang: {
 	Tooltip:
 		'''
 		Fires a slow, long-ranged boomerang
-		Stealth strikes grant the [cbuffplr:CalamityMod/Mushy] buff to the user on enemy hits and summon homing spores
+		Stealth strikes grant the [cbuffplr/CalamityMod/Mushy:buff] buff to the user on enemy hits and summon homing spores
 		'''
 }
 
@@ -649,8 +649,8 @@ JawsOfOblivion: {
 	DisplayName: Jaws of Oblivion
 	Tooltip:
 		'''
-		Throws a tight spread of six reaper teeth with [cbuff:Venom] that stick in enemies
-		The [cbuff:Venom] can stack when more teeth are stuck in an enemy
+		Throws a tight spread of six reaper teeth with [cbuff/Venom:buff] that stick in enemies
+		The [cbuff/Venom:buff] can stack when more teeth are stuck in an enemy
 		Stealth strikes cause the teeth to emit a crushing shockwave on impact
 		'You're gonna need a bigger boat'
 		'''
@@ -700,7 +700,7 @@ LeonidProgenitor: {
 	DisplayName: Leonid Progenitor
 	Tooltip:
 		'''
-		Throws a bombshell that explodes, summoning a meteor to impact the site and spread the [cbuff:CalamityMod/AstralInfectionDebuff]
+		Throws a bombshell that explodes, summoning a meteor to impact the site and spread the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		Press <right> to throw a spread of gravity affected comets that explode, leaving behind a star
 		Stealth strikes lob a bombshell that additionally splits into comets on hit
 		'''
@@ -720,8 +720,8 @@ Lionfish: {
 	DisplayName: Lionfish
 	Tooltip:
 		'''
-		Sticks to enemies and injects a potent [cbuff:Venom]
-		The [cbuff:Venom] can stack when more lionfish are stuck in an enemy
+		Sticks to enemies and injects a potent [cbuff/Venom:buff]
+		The [cbuff/Venom:buff] can stack when more lionfish are stuck in an enemy
 		Stealth strikes spawn homing urchin spikes as they travel
 		'''
 }
@@ -805,13 +805,13 @@ Mycoroot: {
 		'''
 		Fires a stream of short-range fungal roots
 		Stealth strikes spawn an explosion of fungi spores
-		This grants you and nearby players on your team the [cbuffplr:CalamityMod/Mushy] buff for 15 seconds
+		This grants you and nearby players on your team the [cbuffplr/CalamityMod/Mushy:buff] buff for 15 seconds
 		'''
 }
 
 MythrilKnife: {
 	DisplayName: Mythril Knife
-	Tooltip: Stealth strikes are coated in deadly toxins, inflicting [cbuff:CalamityMod/Irradiated], [cbuff:Poisoned], and [cbuff:Venom]
+	Tooltip: Stealth strikes are coated in deadly toxins, inflicting [cbuff/CalamityMod/Irradiated:buff], [cbuff/Poisoned:buff], and [cbuff/Venom:buff]
 }
 
 NanoblackReaper: {
@@ -879,7 +879,7 @@ Plaguenade: {
 	DisplayName: Plaguenade
 	Tooltip:
 		'''
-		Releases a swarm of angry [cbuff:CalamityMod/Plague] bees
+		Releases a swarm of angry [cbuff/CalamityMod/Plague:buff] bees
 		Stealth strikes spawn more bees and generate a larger explosion
 		'''
 }
@@ -916,7 +916,7 @@ RadiantStar: {
 	DisplayName: Radiant Star
 	Tooltip:
 		'''
-		Throws daggers that explode and split after a while and spread the [cbuff:CalamityMod/AstralInfectionDebuff]
+		Throws daggers that explode and split after a while and spread the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		Stealth strikes split more with a devastating explosion that sucks enemies in
 		'''
 }
@@ -953,7 +953,7 @@ RegulusRiot: {
 	DisplayName: Regulus Riot
 	Tooltip:
 		'''
-		Fires a swift homing disk that spreads the [cbuff:CalamityMod/AstralInfectionDebuff]
+		Fires a swift homing disk that spreads the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		Stealth strikes explode into energy stars
 		'''
 }
@@ -1016,8 +1016,8 @@ ScourgeoftheSeas: {
 	DisplayName: Scourge of the Seas
 	Tooltip:
 		'''
-		Snaps apart into [cbuff:CalamityMod/Irradiated] clouds upon striking an enemy
-		Stealth strikes cause a longer [cbuff:CalamityMod/Irradiated] and are additionally coated with [cbuff:Venom]
+		Snaps apart into [cbuff/CalamityMod/Irradiated:buff] clouds upon striking an enemy
+		Stealth strikes cause a longer [cbuff/CalamityMod/Irradiated:buff] and are additionally coated with [cbuff/Venom:buff]
 		'''
 }
 
@@ -1100,7 +1100,7 @@ SnapClam: {
 	DisplayName: Snap Clam
 	Tooltip:
 		'''
-		Can latch on enemies and inflict [cbuff:CalamityMod/SnapClamDebuff]
+		Can latch on enemies and inflict [cbuff/CalamityMod/SnapClamDebuff:buff]
 		Stealth strikes throw five clams at once
 		'''
 }
@@ -1130,7 +1130,7 @@ SpentFuelContainer: {
 		'''
 		Throws a fuel container with trace amounts of plutonium that causes a nuclear explosion
 		The explosion does not occur if there are no tiles below it
-		Stealth strikes leave a lingering [cbuff:CalamityMod/Irradiated] zone after the explosion dissipates
+		Stealth strikes leave a lingering [cbuff/CalamityMod/Irradiated:buff] zone after the explosion dissipates
 		'War Never Changes'
 		'''
 }
@@ -1159,7 +1159,7 @@ StellarKnife: {
 	DisplayName: Stellar Knife
 	Tooltip:
 		'''
-		Throws knives that stop midair and then home into enemies, spreading the [cbuff:CalamityMod/AstralInfectionDebuff]
+		Throws knives that stop midair and then home into enemies, spreading the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		Stealth strikes throw a volley of 10 knives in a spread
 		'ZA WARUDO'
 		'''
@@ -1192,7 +1192,7 @@ Supernova: {
 		Hold <left> to generate stealth, or hold <right> to toss the bomb without generating stealth
 		Tosses a smart bomb that locks onto and tracks targets
 		If no target is found it will return to you
-		Each bomb creates a miniature [cbuff:CalamityMod/MiracleBlight] supernova that drags in weak enemies and chases strong enemies
+		Each bomb creates a miniature [cbuff/CalamityMod/MiracleBlight:buff] supernova that drags in weak enemies and chases strong enemies
 		Stealth strikes create a blast that shakes the foundations of reality itself
 		'''
 }
@@ -1253,7 +1253,7 @@ TheSyringe: {
 		'''
 		Throws a high velocity syringe that increases damage as it travels
 		Shatters into glass and cinders on impact
-		Stealth strikes also shatter into [cbuff:CalamityMod/Plague] bees
+		Stealth strikes also shatter into [cbuff/CalamityMod/Plague:buff] bees
 		'I'm pretty sure this isn't healthy'
 		'''
 }
@@ -1271,7 +1271,7 @@ TimeBolt: {
 	DisplayName: Time Bolt
 	Tooltip:
 		'''
-		Throws a temporal knife that causes [cbuff:CalamityMod/TimeDistortion] around enemies
+		Throws a temporal knife that causes [cbuff/CalamityMod/TimeDistortion:buff] around enemies
 		Stealth strikes can hit more enemies and create a larger time field
 		'Every maid needs a knife, and every knife needs a cutting board'
 		'''
@@ -1292,7 +1292,7 @@ TotalityBreakers: {
 	Tooltip:
 		'''
 		Explodes into highly flammable black tar
-		Black tar makes enemies [cbuff:Oiled] and sets them alight
+		Black tar makes enemies [cbuff/Oiled:buff] and sets them alight
 		Stealth strikes leak black tar as they fly
 		'I need a bigger breaker'
 		'''
@@ -1333,7 +1333,7 @@ UrchinStinger: {
 	Tooltip:
 		'''
 		Sticks into enemies and injects an extremely potent poison
-		Stealth strikes stick into and make enemies [cbuff:Poisoned] for longer
+		Stealth strikes stick into and make enemies [cbuff/Poisoned:buff] for longer
 		Sticking seven stingers in an enemy with a stealth strike stuck in it spawns an irradiated blast
 		'''
 }
@@ -1364,7 +1364,7 @@ Vega: {
 		Throws a spear that shatters into star fragments on impact and generates Starbursts
 		Stealth strikes conjure an image of Lyra to deal immense damage in an area
 		<right> to consume 20 Starbursts and immediately perform a stealth strike, regardless of your current Stealth
-		This strike calls all star fragments to attack the damaged foe and inflicts [cbuff:CalamityMod/Voidfrost]
+		This strike calls all star fragments to attack the damaged foe and inflicts [cbuff/CalamityMod/Voidfrost:buff]
 		Consuming Starbursts with Vega allows using stealth for 10 seconds, even without rogue armor
 		'The final song of a misunderstood genius... or just a madman'
 		'''
@@ -1394,7 +1394,7 @@ WebBall: {
 	DisplayName: Web Ball
 	Tooltip:
 		'''
-		Throws a web-covered ball that gets enemies [cbuff:Webbed] and slows them down
+		Throws a web-covered ball that gets enemies [cbuff/Webbed:buff] and slows them down
 		Stealth strikes slow enemies down longer
 		'''
 }
@@ -1415,7 +1415,7 @@ Wrathwing: {
 	DisplayName: Wrathwing
 	Tooltip:
 		'''
-		Throws an agile, homing winged spear that constantly spits [cbuff:CalamityMod/Dragonfire]
+		Throws an agile, homing winged spear that constantly spits [cbuff/CalamityMod/Dragonfire:buff]
 		Stealth strikes create an eruption of cinders on hit
 		'''
 }
