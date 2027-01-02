@@ -8,7 +8,7 @@ AstralInjection: {
 	Tooltip:
 		'''
 		Restores {0} mana per second
-		Inflicts [cbuff:ManaSickness] when used
+		Inflicts [cbuff/ManaSickness:buff] when used
 		'''
 }
 
@@ -22,7 +22,7 @@ Baguette: {
 	Tooltip:
 		'''
 		{$CommonItemTooltip.MinorStats}
-		Goes well with [cbuffplr:CalamityMod/RedWineBuff]
+		Goes well with [cbuffplr/CalamityMod/RedWineBuff:buff]
 		[c/FCE391:'je suis Monte']
 		'''
 }
@@ -164,7 +164,7 @@ TheConcoction: {
 	Tooltip:
 		'''
 		Restores 9999 life
-		Can even be used while you have [cbuffplr:PotionSickness] if Quick Heal is repeatedly pressed
+		Can even be used while you have [cbuffplr/PotionSickness:buff] if Quick Heal is repeatedly pressed
 		'''
 	SalesPitch:
 		'''

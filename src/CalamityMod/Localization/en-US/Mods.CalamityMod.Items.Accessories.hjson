@@ -2,12 +2,12 @@ Abaddon: {
 	DisplayName: Abaddon
 	Tooltip:
 		'''
-		Critical strikes curse enemies with [cbuff:CalamityMod/Bane] that scales off of your critical strike chance
-		When critically hit, enemies spread all debuffs they are afflicted with that are weaker than your [cbuff:CalamityMod/Bane] to nearby enemies
+		Critical strikes curse enemies with [cbuff/CalamityMod/Bane:buff] that scales off of your critical strike chance
+		When critically hit, enemies spread all debuffs they are afflicted with that are weaker than your [cbuff/CalamityMod/Bane:buff] to nearby enemies
 		[DAMAGELINE]
 		'''
-	Equipped: Current [cbuff:CalamityMod/Bane] damage: {0} DPS
-	Unequipped: Equip this accessory to view your current [cbuff:CalamityMod/Bane] damage
+	Equipped: Current [cbuff/CalamityMod/Bane:buff] damage: {0} DPS
+	Unequipped: Equip this accessory to view your current [cbuff/CalamityMod/Bane:buff] damage
 }
 
 AbyssalDivingGear: {
@@ -30,8 +30,8 @@ AbyssalDivingSuit: {
 		Grants the ability to swim, extends underwater breathing, emits light underwater, and improves mobility on ice
 		Provides a moderate amount of light, reduces breath loss, and reduces damage caused by drowning in the abyss
 		Abyss creatures are less likely to see you, mitigates the abyss' defense reduction, and lets you sink faster in liquids
-		Grants immunity to the sulphurous waters and [cbuffplr:CalamityMod/CrushDepth]'s increased breath loss
-		Grants resistance to the increased breath loss caused by [cbuffplr:CalamityMod/HadopelagicPressure]
+		Grants immunity to the sulphurous waters and [cbuffplr/CalamityMod/CrushDepth:buff]'s increased breath loss
+		Grants resistance to the increased breath loss caused by [cbuffplr/CalamityMod/HadopelagicPressure:buff]
 		'''
 }
 
@@ -67,9 +67,9 @@ AlchemicalDecanter: {
 	DisplayName: Alchemical Decanter
 	Tooltip:
 		'''
-		All attacks inflict the [cbuff:CalamityMod/Plague] and reduces damage taken from the [cbuffplr:CalamityMod/Plague] by {0}%
+		All attacks inflict the [cbuff/CalamityMod/Plague:buff] and reduces damage taken from the [cbuffplr/CalamityMod/Plague:buff] by {0}%
 		Projectiles spawn plague seekers on enemy hits
-		Releases plague bees and douses you in [cbuffplr:Honey] when damaged
+		Releases plague bees and douses you in [cbuffplr/Honey:buff] when damaged
 		'''
 }
 
@@ -135,10 +135,10 @@ AngelicAlliance: {
 		Courage, Enlightenment, Bliss. United in Judgement
 		+{0} max minions, {1}% increased summon damage, and {2}% increased damage to all other classes
 		+{3} HP/s life regen while flight time is partially or fully expended
-		Press [KEY] to grace yourself with the [cbuff:CalamityMod/DivineBless] buff for {4} seconds
+		Press [KEY] to grace yourself with the [cbuff/CalamityMod/DivineBless:buff] buff for {4} seconds
 		While active, an archangel is summoned for every minion you have
 		Archangels vaporize foes with heavenly light and each restore {5} HP upon spawning
-		Minion attacks inflict [cbuff:CalamityMod/BanishingFire], and you gain a flat {6} HP/s regen
+		Minion attacks inflict [cbuff/CalamityMod/BanishingFire:buff], and you gain a flat {6} HP/s regen
 		This effect has a cooldown of {7} minute
 		'''
 }
@@ -160,13 +160,13 @@ Apollyon: {
 	DisplayName: Apollyon
 	Tooltip:
 		'''
-		Critical strikes curse enemies with [cbuff:CalamityMod/Bane] that greatly scales off of your critical strike chance
-		When critically hit, enemies spread all debuffs they are afflicted with that are weaker than your [cbuff:CalamityMod/Bane] to nearby enemies
+		Critical strikes curse enemies with [cbuff/CalamityMod/Bane:buff] that greatly scales off of your critical strike chance
+		When critically hit, enemies spread all debuffs they are afflicted with that are weaker than your [cbuff/CalamityMod/Bane:buff] to nearby enemies
 		Critical strikes deal an additional 3% damage per debuff on the enemy
 		[DAMAGELINE]
 		'''
-	Equipped: Current [cbuff:CalamityMod/Bane] damage: {0} DPS
-	Unequipped: Equip this accessory to view your current [cbuff:CalamityMod/Bane] damage
+	Equipped: Current [cbuff/CalamityMod/Bane:buff] damage: {0} DPS
+	Unequipped: Equip this accessory to view your current [cbuff/CalamityMod/Bane:buff] damage
 }
 
 AquaticEmblem: {
@@ -194,7 +194,7 @@ AquaticHeart: {
 		Wow, you can swim now!
 		Being underwater increases max speed and acceleration by {0}%
 		Greatly reduces breath loss and reduces the darkness intensity in the abyss
-		Attackers are inflicted with [cbuff:Frozen]
+		Attackers are inflicted with [cbuff/Frozen:buff]
 		Gain a fragile ice barrier that grants {1}% damage reduction for one hit
 		The ice shield regenerates after {2} seconds
 		'''
@@ -267,7 +267,7 @@ Baroclaw: {
 	Tooltip:
 		'''
 		10% increased damage and 5% increased damage reduction
-		Attackers take high damage and are inflicted with [cbuff:CalamityMod/ArmorCrunch] and [cbuff:CalamityMod/CrushDepth]
+		Attackers take high damage and are inflicted with [cbuff/CalamityMod/ArmorCrunch:buff] and [cbuff/CalamityMod/CrushDepth:buff]
 		'''
 }
 
@@ -309,7 +309,7 @@ BloodPact: {
 		'''
 		Increases max HP by 25%
 		Healing Potions are 33% more effective
-		Grants immunity to [cbuffplr:Bleeding], [cbuffplr:CalamityMod/BurningBlood] and [cbuffplr:CalamityMod/HeavyBleeding]
+		Grants immunity to [cbuffplr/Bleeding:buff], [cbuffplr/CalamityMod/BurningBlood:buff] and [cbuffplr/CalamityMod/HeavyBleeding:buff]
 		'''
 }
 
@@ -346,7 +346,7 @@ BlunderBooster: {
 		'''
 		12% increased rogue damage and 15% increased rogue projectile velocity
 		Stealth generates 10% faster
-		Summons a red lightning aura around the player that electrifies nearby enemies with [cbuff:CalamityMod/VermillionFlux]
+		Summons a red lightning aura around the player that electrifies nearby enemies with [cbuff/CalamityMod/VermillionFlux:buff]
 		The aura has reduced opacity if visibility is disabled
 		Press [KEY] to consume 25% of your maximum stealth to perform a swift upwards diagonal dash
 		This dash leaves a trail of red lightning bolts
@@ -359,9 +359,9 @@ Calamity: {
 	Tooltip:
 		'''
 		Lights your cursor ablaze with the Witch's flames, engulfing it in a blazing aura
-		Enemies touching the blaze take immense damage and are inflicted with [cbuff:CalamityMod/VulnerabilityHex]
+		Enemies touching the blaze take immense damage and are inflicted with [cbuff/CalamityMod/VulnerabilityHex:buff]
 		Focusing an enemy for 2.5 seconds curses them, ascending Vulnerability Hex to its True form
-		Foes afflicted with [cbuff:CalamityMod/TrueVulnerabilityHex] take 1.15x damage from all sources
+		Foes afflicted with [cbuff/CalamityMod/TrueVulnerabilityHex:buff] take 1.15x damage from all sources
 		This effect is increased to 2.5x for the blazing cursor itself
 		Equip in a vanity slot to change the cursor without dealing damage
 		These changes work in conjunction with the Rainbow Cursor
@@ -378,7 +378,7 @@ ChaliceOfTheBloodGod: {
 		This bleeding does not interfere with life regeneration
 		Drinking a healing potion removes some of the remaining bleed, up to 50% of its heal value
 		Unequipping this accessory while bleeding inflicts the remaining damage instantly
-		Grants immunity to [cbuffplr:Bleeding], [cbuffplr:CalamityMod/BurningBlood], [cbuffplr:CalamityMod/HeavyBleeding], and [cbuffplr:CalamityMod/Laceration]
+		Grants immunity to [cbuffplr/Bleeding:buff], [cbuffplr/CalamityMod/BurningBlood:buff], [cbuffplr/CalamityMod/HeavyBleeding:buff], and [cbuffplr/CalamityMod/Laceration:buff]
 		'All that for a drop of blood...'
 		'''
 }
@@ -389,7 +389,7 @@ ChaosStone: {
 		'''
 		Disables automatic potion consumption
 		Items that consume mana can be used even without the required mana amount
-		Mana usage can overflow into negative mana, causing you to both receive and inflict [cbuff:CalamityMod/ManaBurn]
+		Mana usage can overflow into negative mana, causing you to both receive and inflict [cbuff/CalamityMod/ManaBurn:buff]
 		The lower your mana, the more intense the manafire burns
 		Negative Mana is capped at your maximum mana amount
 		Current maximum intensity with your maximum mana: -[REGEN] HP/s, and burns enemies for [DAMAGE]% of dealt damage
@@ -420,7 +420,7 @@ CorrosiveSpine: {
 		'''
 		5% increased movement speed
 		50% increased Sickness and Water debuff damage
-		All attacks inflict [cbuff:CalamityMod/Irradiated] and reduces the severity of the sulphuric waters
+		All attacks inflict [cbuff/CalamityMod/Irradiated:buff] and reduces the severity of the sulphuric waters
 		You burst into radioactive clouds when struck
 		'''
 }
@@ -439,7 +439,7 @@ CrawCarapace: {
 	Tooltip:
 		'''
 		7% increased damage
-		Attackers take damage and are inflicted with [cbuff:CalamityMod/Crumbling]
+		Attackers take damage and are inflicted with [cbuff/CalamityMod/Crumbling:buff]
 		'''
 }
 
@@ -548,7 +548,7 @@ DeificAmulet: {
 	DisplayName: Deific Amulet
 	Tooltip:
 		'''
-		Releases a burst of homing star-bees[TOGGLE] and drenches you in [cbuffplr:Honey] after taking damage
+		Releases a burst of homing star-bees[TOGGLE] and drenches you in [cbuffplr/Honey:buff] after taking damage
 		Increases the length of invincibility, with it increasing even more when at low health
 		[c/aaaaaa:Shift-<right> this item in your inventory to toggle] [i:PanicNecklace] [c/aaaaaa:Panic Necklace's effect]
 		'''
@@ -560,7 +560,7 @@ DepthCharm: {
 	Tooltip:
 		'''
 		Reduces the damage caused by drowning in the abyss
-		Removes the increased breath loss of [cbuffplr:CalamityMod/CrushDepth]
+		Removes the increased breath loss of [cbuffplr/CalamityMod/CrushDepth:buff]
 		'''
 }
 
@@ -573,9 +573,9 @@ DiamondOfTheDeep: {
 		Dash to disperse the spirits and have them attack enemies
 		When dispersed [c/CB7AD7:below 50% life], the spirits support you instead
 		The spirits appear in order and have different effects based on color:
-		[c/3CB371: Explodes on impact and inflicts] [cbuff:CalamityMod/CrushDepth] / [c/CB7AD7:Heals for 8 HP]
-		[c/FF4500: Pierces enemies and inflicts] [cbuff:OnFire3] / [c/CB7AD7:Increases defense by 10 temporarily]
-		[c/1E90FF: Hits multiple times and inflicts] [cbuff:CalamityMod/HadopelagicPressure] / [c/CB7AD7:Heals 5% of max HP]
+		[c/3CB371: Explodes on impact and inflicts] [cbuff/CalamityMod/CrushDepth:buff] / [c/CB7AD7:Heals for 8 HP]
+		[c/FF4500: Pierces enemies and inflicts] [cbuff/OnFire3:buff] / [c/CB7AD7:Increases defense by 10 temporarily]
+		[c/1E90FF: Hits multiple times and inflicts] [cbuff/CalamityMod/HadopelagicPressure:buff] / [c/CB7AD7:Heals 5% of max HP]
 		Spirits are transparent and silent when visibility is toggled off
 		'''
 }
@@ -624,7 +624,7 @@ DragonScales: {
 		Rogue projectiles spawn slow fireballs as they travel
 		Stealth strikes create infernados where they hit
 		+10% max run speed and acceleration
-		Grants immunity to [cbuffplr:CalamityMod/Dragonfire]
+		Grants immunity to [cbuffplr/CalamityMod/Dragonfire:buff]
 		'Only a living dragon holds true treasure'
 		'''
 }
@@ -635,7 +635,7 @@ DynamoStemCells: {
 		'''
 		10% increased ranged damage and movement speed
 		Ranged weapons fire a powerful mini swarmer every 3 seconds
-		Reduces damage taken from [cbuffplr:CalamityMod/Dragonfire]
+		Reduces damage taken from [cbuffplr/CalamityMod/Dragonfire:buff]
 		'''
 }
 
@@ -668,7 +668,7 @@ ElementalGauntlet: {
 	DisplayName: Elemental Gauntlet
 	Tooltip:
 		'''
-		Melee attacks and projectiles inflict [cbuff:CalamityMod/ElementalMix]
+		Melee attacks and projectiles inflict [cbuff/CalamityMod/ElementalMix:buff]
 		15% increased melee damage and melee speed
 		5% increased melee critical strike chance
 		20% increased true melee damage and increased melee knockback
@@ -762,7 +762,7 @@ FeatherCrown: {
 		'''
 		Summons a [c/81B7F7:Skyline Feather] every 2 seconds, up to a maximum of 5
 		Each [c/81B7F7:Skyline Feather] increases magic damage by 2% and decreases mana cost by 1%
-		With 5 feathers, increases magic critical strike chance by 5% and all magic attacks inflict [cbuff:CalamityMod/StaticDischarge]
+		With 5 feathers, increases magic critical strike chance by 5% and all magic attacks inflict [cbuff/CalamityMod/StaticDischarge:buff]
 		Running out of mana or drinking a mana potion sheds all feathers
 		Upon shedding a feather, no new feathers can be gained for 5 seconds
 		Feathers are transparent and silent if visibility is disabled
@@ -839,7 +839,7 @@ FragmentsOfAnotherWorld: {
 	DisplayName: Fragments of Another World
 	Tooltip:
 		'''
-		Grants immunity to [cbuffplr:CalamityMod/WhisperingDeath]
+		Grants immunity to [cbuffplr/CalamityMod/WhisperingDeath:buff]
 		{0}% increased melee speed
 		{1}x specialist ranged damage
 		{2}% reduced mana usage
@@ -854,7 +854,7 @@ FrostBarrier: {
 	Tooltip:
 		'''
 		You will freeze nearby enemies when you are struck
-		Grants immunity to [cbuffplr:Chilled] and [cbuffplr:Frostburn]
+		Grants immunity to [cbuffplr/Chilled:buff] and [cbuffplr/Frostburn:buff]
 		'''
 }
 
@@ -862,10 +862,10 @@ FrostFlare: {
 	DisplayName: Frost Flare
 	Tooltip:
 		'''
-		All attacks and projectiles inflict [cbuff:Frostburn2]
+		All attacks and projectiles inflict [cbuff/Frostburn2:buff]
 		Being above {0}% life grants {1}% increased damage
 		Being below {0}% life grants {2} defense and {3}% increased max movement speed and acceleration
-		Grants resistance against cold attacks, [cbuffplr:Frostburn], [cbuffplr:Chilled] and [cbuffplr:Frozen]
+		Grants resistance against cold attacks, [cbuffplr/Frostburn:buff], [cbuffplr/Chilled:buff] and [cbuffplr/Frozen:buff]
 		'''
 }
 
@@ -875,8 +875,8 @@ FrozenCube: {
 		'''
 		A frozen block of ice with something inside
 		Summons an Elumphant to sit atop your head and protect you
-		The Elumphant will cycle between shooting cold air that inflicts [cbuff:CalamityMod/WindChilled], and headbutting enemies
-		Elumphant's headbutts only target enemies inflicted with [cbuff:CalamityMod/WindChilled]
+		The Elumphant will cycle between shooting cold air that inflicts [cbuff/CalamityMod/WindChilled:buff], and headbutting enemies
+		Elumphant's headbutts only target enemies inflicted with [cbuff/CalamityMod/WindChilled:buff]
 		Reduces your defense by 33%, but uses that defense to boost the Elumphant's power and your cold debuff damage
 		[DAMAGELINE]
 		[c/7497ED:'What I wanna know is, where's the mammoth?']
@@ -901,8 +901,8 @@ FungalSymbiote: {
 	Tooltip:
 		'''
 		You grow mushrooms on the grass beneath you
-		Consuming mushrooms provides [cbuffplr:CalamityMod/Mushy], granting 3 defense and +1 HP/s life regen
-		10% increased damage while you have [cbuffplr:CalamityMod/Mushy]
+		Consuming mushrooms provides [cbuffplr/CalamityMod/Mushy:buff], granting 3 defense and +1 HP/s life regen
+		10% increased damage while you have [cbuffplr/CalamityMod/Mushy:buff]
 		'''
 	SalesPitch: "{$Common.SalesmanShrinePitch}"
 }
@@ -1022,7 +1022,7 @@ HideofAstrumDeus: {
 		True melee strikes drops astral stars from the sky
 		Releases an explosion and temporarily increases true melee damage by 30% when damaged
 		Boost duration scales with the amount of damage you took, up to 10 seconds
-		Nullifies the [cbuffplr:CalamityMod/AstralInfectionDebuff]
+		Nullifies the [cbuffplr/CalamityMod/AstralInfectionDebuff:buff]
 		'''
 }
 
@@ -1207,7 +1207,7 @@ MoonstoneCrown: {
 		Summons a [c/27F5E0:Lunar Sigil] every 2 seconds, up to a maximum of 10
 		Each [c/27F5E0:Lunar Sigil] increases magic damage by 2% and reduces mana cost by 1%
 		With 5 sigils, increases mana regeneration by +5 MP/s
-		With 10 sigils, increases magic critical strike chance by 10% and all magic attacks inflict [cbuff:CalamityMod/Nightwither]
+		With 10 sigils, increases magic critical strike chance by 10% and all magic attacks inflict [cbuff/CalamityMod/Nightwither:buff]
 		Running out of mana or using a mana potion shatters all sigils
 		Upon shattering a sigil, no new sigils can appear for 5 seconds
 		Sigils are transparent and silent if visibility is disabled
@@ -1248,7 +1248,7 @@ NecklaceofVexation: {
 		'''
 		Up to 30% increased damage the lower your life is
 		Current boost: [DAMAGE]%
-		All attacks inflict [cbuff:Venom]
+		All attacks inflict [cbuff/Venom:buff]
 		Revenge
 		'''
 }
@@ -1258,8 +1258,8 @@ NuclearFuelRod: {
 	Tooltip:
 		'''
 		Increases your max number of minions by 1
-		Minions release an [cbuff:CalamityMod/Irradiated] aura on enemy hits
-		Grants immunity to [cbuffplr:CalamityMod/Irradiated]
+		Minions release an [cbuff/CalamityMod/Irradiated:buff] aura on enemy hits
+		Grants immunity to [cbuffplr/CalamityMod/Irradiated:buff]
 		'''
 }
 
@@ -1268,7 +1268,7 @@ Nucleogenesis: {
 	Tooltip:
 		'''
 		Increases your max number of minions by 4
-		Grants immunity to [cbuffplr:CalamityMod/Shadowflame] and [cbuffplr:CalamityMod/Irradiated]
+		Grants immunity to [cbuffplr/CalamityMod/Shadowflame:buff] and [cbuffplr/CalamityMod/Irradiated:buff]
 		15% increased summon damage, and increased minion knockback
 		Minions inflict a variety of debuffs
 		Minions spawn damaging sparks on enemy hits
@@ -1396,7 +1396,7 @@ PlaguedFuelPack: {
 		8% increased rogue damage and 15% increased rogue projectile velocity
 		Stealth generates 10% faster
 		Press [KEY] to consume 25% of your maximum stealth to perform a swift upwards diagonal dash
-		The dash leaves a lingering trail of [cbuff:CalamityMod/Plague] clouds
+		The dash leaves a lingering trail of [cbuff/CalamityMod/Plague:buff] clouds
 		This effect has a 1 second cooldown before it can be used again
 		'''
 }
@@ -1511,7 +1511,7 @@ RampartofDeities: {
 	Tooltip:
 		'''
 		{$Common.KnockbackImmunity}
-		Releases a blast of homing star-bees[TOGGLE] and drenches you in [cbuffplr:Honey] after taking damage
+		Releases a blast of homing star-bees[TOGGLE] and drenches you in [cbuffplr/Honey:buff] after taking damage
 		Increases the length of invincibility, with it increasing even more when at low health or taking high damage attacks
 		Reduces damage taken by 25% when below 50% life
 		Absorbs 25% of damage done to players on your team when you are above 25% life
@@ -1567,7 +1567,7 @@ RottenBrain: {
 
 RottenDogtooth: {
 	DisplayName: Rotten Dogtooth
-	Tooltip: Stealth strikes inflict [cbuff:CalamityMod/Crumbling] and deal 8% more damage
+	Tooltip: Stealth strikes inflict [cbuff/CalamityMod/Crumbling:buff] and deal 8% more damage
 }
 
 RoverDrive: {
@@ -1616,11 +1616,11 @@ ScionsCurio: {
 	DisplayName: Scions Curio
 	Tooltip:
 		'''
-		Ranged hits increase the effectiveness of [cbuff:CalamityMod/Irradiated]
-		[cbuff:CalamityMod/Irradiated] damage over time scales off of your ranged damage and crit chance
-		On kill, enemies burst, spreading [cbuff:CalamityMod/Irradiated]
+		Ranged hits increase the effectiveness of [cbuff/CalamityMod/Irradiated:buff]
+		[cbuff/CalamityMod/Irradiated:buff] damage over time scales off of your ranged damage and crit chance
+		On kill, enemies burst, spreading [cbuff/CalamityMod/Irradiated:buff]
 		Taking damage causes the curio to explode in retaliation
-		Current [cbuff:CalamityMod/Irradiated] damage: [DAMAGE]
+		Current [cbuff/CalamityMod/Irradiated:buff] damage: [DAMAGE]
 		'''
 }
 
@@ -1718,9 +1718,9 @@ SlagsplitterPauldron: {
 	DisplayName: Slagsplitter Pauldron
 	Tooltip:
 		'''
-		Your dashes become empowered by [cbuff:OnFire3], erupting on contact with enemies
+		Your dashes become empowered by [cbuff/OnFire3:buff], erupting on contact with enemies
 		Grants immunity to knockback and 10% damage reduction while dashing
-		Enemies hit by your dashes are afflicted with [cbuff:CalamityMod/ArmorCrunch]
+		Enemies hit by your dashes are afflicted with [cbuff/CalamityMod/ArmorCrunch:buff]
 		Visual effects are reduced if visibility is disabled
 		'''
 }
@@ -1779,7 +1779,7 @@ StarTaintedGenerator: {
 		'''
 		Increases your max number of minions by 2, and summon damage by 7%
 		Minion attacks spawn astral explosions and inflict several debuffs
-		Grants immunity to [cbuffplr:CalamityMod/Irradiated]
+		Grants immunity to [cbuffplr/CalamityMod/Irradiated:buff]
 		Does not stack with downgrades
 		'''
 }
@@ -1799,7 +1799,7 @@ StatisCurse: {
 		'''
 		Increases your max number of minions by 3, and summon damage by 12%
 		Increased minion knockback
-		Minion attacks inflict [cbuff:CalamityMod/Shadowflame], and grants immunity to [cbuffplr:CalamityMod/Shadowflame]
+		Minion attacks inflict [cbuff/CalamityMod/Shadowflame:buff], and grants immunity to [cbuffplr/CalamityMod/Shadowflame:buff]
 		Does not stack with downgrades
 		'''
 }
@@ -1936,9 +1936,9 @@ TeslasAmulet: {
 	Tooltip:
 		'''
 		Generates an electrifying field around you
-		The field inflicts [cbuff:CalamityMod/StaticDischarge] and [cbuff:CalamityMod/GalvanicCorrosion]
+		The field inflicts [cbuff/CalamityMod/StaticDischarge:buff] and [cbuff/CalamityMod/GalvanicCorrosion:buff]
 		The field has reduced opacity if visibility is disabled
-		Reduces the duration of [cbuffplr:CalamityMod/StaticDischarge]
+		Reduces the duration of [cbuffplr/CalamityMod/StaticDischarge:buff]
 		'''
 }
 
@@ -1948,7 +1948,7 @@ TheAbsorber: {
 		'''
 		{$Common.KnockbackImmunity}
 		{0}% increased movement and jump speed
-		Attackers take immense damage and are afflicted with [cbuff:CalamityMod/AbsorberAffliction]
+		Attackers take immense damage and are afflicted with [cbuff/CalamityMod/AbsorberAffliction:buff]
 		Using a healing potion will spawn a green aura that lasts for {1} seconds
 		Walking into the aura removes all debuffs once and grants {2} HP/s regen, {3}% damage, and {4}% damage reduction
 		{5}% of the damage from enemy attacks is converted into healing
@@ -2026,7 +2026,7 @@ TheFirstShadowflame: {
 	Tooltip:
 		'''
 		Increases your max number of minions by 1
-		Minion attacks inflict [cbuff:CalamityMod/Shadowflame], and grants immunity to [cbuffplr:CalamityMod/Shadowflame]
+		Minion attacks inflict [cbuff/CalamityMod/Shadowflame:buff], and grants immunity to [cbuffplr/CalamityMod/Shadowflame:buff]
 		'''
 }
 
@@ -2036,7 +2036,7 @@ ThePact: {
 		'''
 		Increases your max health by {0}x
 		Causes {1}% of hits you take to critically strike you
-		These crits deal {2}x damage and infict [cbuffplr:CalamityMod/FulfilledContract]
+		These crits deal {2}x damage and infict [cbuffplr/CalamityMod/FulfilledContract:buff]
 		'''
 	SalesPitch:
 		'''
@@ -2095,7 +2095,7 @@ ToxicHeart: {
 	DisplayName: Toxic Heart
 	Tooltip:
 		'''
-		Your heart beats with the [cbuff:CalamityMod/Plague], pulsing outside of your body
+		Your heart beats with the [cbuff/CalamityMod/Plague:buff], pulsing outside of your body
 		Pulse frequency scale with regen, and pulses that kill enemies pulse again to heal you
 		50% increased Sickness debuff damage
 		Effects are transparent and silent if visibility is disabled
@@ -2118,7 +2118,7 @@ UnholyTonic: {
 	Tooltip:
 		'''
 		Increases defense by {0} while in the corruption
-		Grants immunity to [cbuffplr:CalamityMod/BrainRot]
+		Grants immunity to [cbuffplr/CalamityMod/BrainRot:buff]
 		'''
 }
 
@@ -2153,7 +2153,7 @@ VampiricTalisman: {
 		'''
 		Rogue critical strikes steal enemy life
 		Stealth strikes grant 15% critical strike chance and increased lifesteal to non-stealth strikes for 10 seconds
-		Stealth strikes inflict [cbuff:CalamityMod/HeavyBleeding] and [cbuff:CalamityMod/ArmorCrunch], and deal 8% more damage
+		Stealth strikes inflict [cbuff/CalamityMod/HeavyBleeding:buff] and [cbuff/CalamityMod/ArmorCrunch:buff], and deal 8% more damage
 		'Possessing the talisman makes you yearn for blood'
 		'''
 	YearningForBlood: THIS ENDLESS HUNGER WON'T END
@@ -2175,7 +2175,7 @@ ViciousTonic: {
 	Tooltip:
 		'''
 		Increases defense by {0} while in the crimson
-		Grants immunity to [cbuffplr:CalamityMod/BurningBlood]
+		Grants immunity to [cbuffplr/CalamityMod/BurningBlood:buff]
 		'''
 }
 
@@ -2198,7 +2198,7 @@ VoltaicJelly: {
 	Tooltip:
 		'''
 		Increases your max number of minions by 1
-		Minion attacks inflict [cbuff:CalamityMod/StaticDischarge]
+		Minion attacks inflict [cbuff/CalamityMod/StaticDischarge:buff]
 		'''
 }
 
@@ -2208,7 +2208,7 @@ WarbanneroftheRighteous: {
 		'''
 		Multiplies all damage based on how close you are to enemies
 		Maximum damage boost is 1.15x, minimum damage boost is 0.85x
-		Emit a blazing aura that burns and repels nearby enemies with [cbuff:CalamityMod/HolyFlames]
+		Emit a blazing aura that burns and repels nearby enemies with [cbuff/CalamityMod/HolyFlames:buff]
 		Enemies take increasing damage the closer they are to you and the longer they are near you
 		Effects are transparent and silent if visibility is disabled
 		'''
@@ -2246,7 +2246,7 @@ YharimsGift: {
 		'''
 		{$Common.KnockbackImmunity}
 		Increases damage by 10% and movement speed by 20%
-		All attacks inflict [cbuff:CalamityMod/AuricRebuke]
+		All attacks inflict [cbuff/CalamityMod/AuricRebuke:buff]
 		Flaming meteors rain down while invincible
 		[c/FCA92B:'The power to kill a god pulses from within this artifact']
 		'''

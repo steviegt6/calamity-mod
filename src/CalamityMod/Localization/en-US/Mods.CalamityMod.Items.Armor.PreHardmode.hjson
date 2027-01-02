@@ -91,7 +91,7 @@ DesertProwlerPants: {
 	Tooltip:
 		'''
 		{$Common.RogueCrit}
-		Grants immunity to [cbuffplr:WindPushed]
+		Grants immunity to [cbuffplr/WindPushed:buff]
 		'''
 }
 
@@ -132,7 +132,7 @@ SnowRuffianMask: {
 	SetBonus:
 		'''
 		You can glide to negate fall damage
-		Ranged critical strikes inflict [cbuff:Frostburn] for {0} {^0:second;seconds}
+		Ranged critical strikes inflict [cbuff/Frostburn:buff] for {0} {^0:second;seconds}
 		'''
 }
 
@@ -227,7 +227,7 @@ SulphurousHelmet: {
 	SetBonus:
 		'''
 		{$Common.RogueStealth}
-		Attacking and being attacked by enemies inflicts [cbuff:Poisoned] for {1} {^1:second;seconds}
+		Attacking and being attacked by enemies inflicts [cbuff/Poisoned:buff] for {1} {^1:second;seconds}
 		Grants an additional jump that summons a sulphurous bubble
 		Reduces the severity of the sulphuric waters
 		'''

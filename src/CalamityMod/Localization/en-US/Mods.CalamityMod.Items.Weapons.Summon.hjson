@@ -2,7 +2,7 @@ AbandonedSlimeStaff: {
 	DisplayName: Abandoned Slime Staff
 	Tooltip:
 		'''
-		Summons an astral slime that spreads the [cbuff:CalamityMod/AstralInfectionDebuff]
+		Summons an astral slime that spreads the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		Consumes all of the remaining minion slots on use
 		Must be used from the hotbar
 		Increased power and size based on the number of minion slots used
@@ -95,7 +95,7 @@ BorealisBomber: {
 	Tooltip:
 		'''
 		Summons aureus bombers to chase down your enemies
-		Aureus bombers explode violently on enemy impact, spreading the [cbuff:CalamityMod/AstralInfectionDebuff]
+		Aureus bombers explode violently on enemy impact, spreading the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 		Does not consume minion slots
 		'''
 }
@@ -152,10 +152,10 @@ CausticStaff: {
 		'''
 	HoldShiftTooltip:
 		'''
-		Always inflicts [cbuff:OnFire3] and [cbuff:Venom]
-		Inflicts [cbuff:CursedInferno] with 2 dragons summoned
-		Inflicts [cbuff:Ichor] with 3 dragons summoned
-		Inflicts [cbuff:CalamityMod/MarkedforDeath] with 4 dragons summoned
+		Always inflicts [cbuff/OnFire3:buff] and [cbuff/Venom:buff]
+		Inflicts [cbuff/CursedInferno:buff] with 2 dragons summoned
+		Inflicts [cbuff/Ichor:buff] with 3 dragons summoned
+		Inflicts [cbuff/CalamityMod/MarkedforDeath:buff] with 4 dragons summoned
 		'''
 }
 
@@ -211,7 +211,7 @@ CosmicImmaterializer: {
 		'''
 		Summons a cosmic energy spiral to fight for you
 		The spiral will fire swarms of homing energy bolts when enemies are detected by it
-		Struck enemies are cleansed by [cbuff:CalamityMod/MiracleBlight]
+		Struck enemies are cleansed by [cbuff/CalamityMod/MiracleBlight:buff]
 		There can only be one energy spiral
 		'''
 }
@@ -289,7 +289,7 @@ DormantBrimseeker: {
 		'''
 		Summons a brimseeker to keep you company
 		Firing another brimseeker when all minion slots are filled summons a brimstone aura
-		The aura empowers your brimseeker summons and produces damaging [cbuff:CalamityMod/BrimstoneFlames] fireballs
+		The aura empowers your brimseeker summons and produces damaging [cbuff/CalamityMod/BrimstoneFlames:buff] fireballs
 		Only one aura can persist at a time
 		You could've sworn that they turned even scarier when you looked at their reflections in a mirror
 		'''
@@ -301,7 +301,7 @@ DragonbloodDisgorger: {
 		'''
 		Summons a skeletal dragon and her two children
 		Baby spits burst into blood orbs upon hitting an enemy
-		Picking up these blood orbs reduces the duration of [cbuffplr:PotionSickness]
+		Picking up these blood orbs reduces the duration of [cbuffplr/PotionSickness:buff]
 		There can only be one family at a time
 		'''
 }
@@ -480,7 +480,7 @@ HivePod: {
 		'''
 		{$CommonItemTooltip.Sentry}
 		Summons an astraglomerate to spawn glomerings at your enemies
-		      Glomerings spread the [cbuff:CalamityMod/AstralInfectionDebuff] on impact
+        Glomerings spread the [cbuff/CalamityMod/AstralInfectionDebuff:buff] on impact
 		'''
 }
 
@@ -502,7 +502,7 @@ InfectedRemote: {
 		Summons a humanoid-hybrid Plaguebringer, codenamed 'Virili', to aid you in battle
 		Virili can only be summoned once
 		Virili uses a variety of attacks which she cycles through on a timer
-		All attacks spread the [cbuff:CalamityMod/Plague], as was her original design intention
+		All attacks spread the [cbuff/CalamityMod/Plague:buff], as was her original design intention
 		'There's a single label on the back:
 		[c/1FFBFF:WARNING: Subject is extremely corrosive and contagious. Avoid direct contact.']
 		'''
@@ -585,7 +585,7 @@ OrthoceraShell: {
 	Tooltip:
 		'''
 		{$CommonItemTooltip.Sentry}
-		Summons a flying orthocera to spit [cbuff:CalamityMod/Irradiated] and [cbuff:Venom] streams at your enemies
+		Summons a flying orthocera to spit [cbuff/CalamityMod/Irradiated:buff] and [cbuff/Venom:buff] streams at your enemies
 		'''
 }
 
@@ -638,7 +638,7 @@ RustyBeaconPrototype: {
 	Tooltip:
 		'''
 		{$CommonItemTooltip.Sentry}
-		Summons a long-abandoned drone that passively emits [cbuff:CalamityMod/Irradiated] waves
+		Summons a long-abandoned drone that passively emits [cbuff/CalamityMod/Irradiated:buff] waves
 		'''
 }
 
@@ -648,7 +648,7 @@ SanctifiedSpark: {
 		'''
 		{$CommonItemTooltip.Sentry}
 		Summons a friendly immolator that will float towards you
-		Immolators rapidly fire homing flares of [cbuff:CalamityMod/HolyFlames] at nearby enemies, before continuing to float near you again
+		Immolators rapidly fire homing flares of [cbuff/CalamityMod/HolyFlames:buff] at nearby enemies, before continuing to float near you again
 		After firing, Immolators will fire one healing bolt at you for every 4 summon slots you have
 		'They might be a bit clingy, but at least they're warm'
 		'''
@@ -678,7 +678,7 @@ ScabRipper: {
 
 ShellfishStaff: {
 	DisplayName: Shellfish Staff
-	Tooltip: Summons a shellfish to latch onto enemies and inflict [cbuff:CalamityMod/ShellfishClaps]
+	Tooltip: Summons a shellfish to latch onto enemies and inflict [cbuff/CalamityMod/ShellfishClaps:buff]
 }
 
 Sirius: {
@@ -689,7 +689,7 @@ Sirius: {
 		Continue summoning to complete Canis Major
 		Repeated summons increase its power greatly, even after the constellation is complete
 		Sirius passively generates Starbursts when targeting enemies
-		When Starbursts are full, Sirius consumes them to launch a powerful piercing quasar that inflicts [cbuff:CalamityMod/Voidfrost]
+		When Starbursts are full, Sirius consumes them to launch a powerful piercing quasar that inflicts [cbuff/CalamityMod/Voidfrost:buff]
 		'A guide to a dream never realized'
 		'''
 }
@@ -736,7 +736,7 @@ StaffOfNecrosteocytes: {
 
 StarspawnHelixStaff: {
 	DisplayName: Starspawn Helix Staff
-	Tooltip: Summons astral probes that spread the [cbuff:CalamityMod/AstralInfectionDebuff]
+	Tooltip: Summons astral probes that spread the [cbuff/CalamityMod/AstralInfectionDebuff:buff]
 }
 
 StellarTorusStaff: {
@@ -762,7 +762,7 @@ TacticalPlagueEngine: {
 	DisplayName: Tactical Plague Engine
 	Tooltip:
 		'''
-		Summons a [cbuff:CalamityMod/Plague] jet to pummel your enemies into submission
+		Summons a [cbuff/CalamityMod/Plague:buff] jet to pummel your enemies into submission
 		Jets will fire bullets from your inventory
 		Sometimes shoots a missile instead of a bullet
 		50% chance to save ammo
@@ -833,7 +833,7 @@ ViralSprout: {
 	Tooltip:
 		'''
 		Summons a sage spirit to fight for you
-		Inflicts [cbuff:CalamityMod/SagePoison], a debuff that becomes stronger the more spirits you own
+		Inflicts [cbuff/CalamityMod/SagePoison:buff], a debuff that becomes stronger the more spirits you own
 		'''
 }
 
@@ -844,7 +844,7 @@ ViridVanguard: {
 		Alternates between summoning axes and swords, both laced with a powerful poison
 		Axes orbit the player, dealing high damage at a close range
 		Swords chase down enemies with extreme precision, tearing them to shreds
-		All weapons inflict [cbuff:CalamityMod/SagePoison], which becomes more powerful the more weapons are summoned
+		All weapons inflict [cbuff/CalamityMod/SagePoison:buff], which becomes more powerful the more weapons are summoned
 		When all minion slots are full, <left> again to spin up a flurry of slashes aimed at your cursor
 		This ability has a five-second cooldown that requires holding this item
 		Press [KEY] while holding this item to change the rotation direction
@@ -885,7 +885,7 @@ WarloksMoonFist: {
 
 WitherBlossomsStaff: {
 	DisplayName: Wither Blossoms Staff
-	Tooltip: Summons four decaying [cbuff:CalamityMod/Plague] flowers over your head
+	Tooltip: Summons four decaying [cbuff/CalamityMod/Plague:buff] flowers over your head
 }
 
 WulfrumController: {

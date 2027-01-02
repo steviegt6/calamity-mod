@@ -2,7 +2,7 @@ Aestheticus: {
 	DisplayName: Aestheticus
 	Tooltip:
 		'''
-		Fires crystals that explode and inflict [cbuff:CalamityMod/Vaporfied]
+		Fires crystals that explode and inflict [cbuff/CalamityMod/Vaporfied:buff]
 		{$Common.AverageDamageInfo}
 		'''
 }
@@ -14,8 +14,8 @@ ClaretCannon: {
 		Fires a hypercondensed claret round
 		The round explodes upon striking an enemy and releases blood orbs
 		The explosion shreds enemies, dramatically reducing their defense
-		Picking up the blood orbs will reduce [cbuffplr:PotionSickness] when possible
-		If you do not have [cbuffplr:PotionSickness], your natural regeneration will be enhanced
+		Picking up the blood orbs will reduce [cbuffplr/PotionSickness:buff] when possible
+		If you do not have [cbuffplr/PotionSickness:buff], your natural regeneration will be enhanced
 		Can only fire once every 10 seconds
 		{$Common.AverageDamageInfo}
 		'''
@@ -31,7 +31,7 @@ EyeofMagnus: {
 	Tooltip:
 		'''
 		Fires seeking cosmic masses that restore health and mana on hit
-		Explodes into a nebula cloud that causes enemies to become [cbuff:CalamityMod/MarkedforDeath]
+		Explodes into a nebula cloud that causes enemies to become [cbuff/CalamityMod/MarkedforDeath:buff]
 		{$Common.AverageDamageInfo}
 		'''
 }
@@ -40,7 +40,7 @@ LunicEye: {
 	DisplayName: Lunic Eye
 	Tooltip:
 		'''
-		Fires seeking energy bolts that cause enemies to become [cbuff:CalamityMod/MarkedforDeath]
+		Fires seeking energy bolts that cause enemies to become [cbuff/CalamityMod/MarkedforDeath:buff]
 		{$Common.AverageDamageInfo}
 		'''
 }
